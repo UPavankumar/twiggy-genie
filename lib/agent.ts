@@ -101,7 +101,8 @@ async function callGroq(messages: Msg[], tools: unknown, onToken?: (t: string) =
       if (!/Groq (429|5\d\d|503)/.test(message)) throw err;
       const hint = /try again in ([\d.]+)\s*s/i.exec(message);
       const wait = Math.min(20000, hint ? Math.ceil(Number(hint[1]) * 1000) + 800 : 3000);
-      if (step.retry) await new Promise((r) => setTimeout(r, wait));
+      // In measurement mode the caller does the waiting and retrying, so one pass per model.
+      if (step.retry && options.allowPlanner !== false) await new Promise((r) => setTimeout(r, wait));
     }
   }
   throw lastError instanceof Error ? lastError : new Error('Groq call failed');

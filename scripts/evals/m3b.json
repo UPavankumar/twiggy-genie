@@ -1,0 +1,45 @@
+{
+  "summary": {
+    "base": "https://twiggy-genie-zeta.vercel.app",
+    "ranAt": "2026-12-21T11:41:31.220Z",
+    "intents": 1,
+    "passed": 0,
+    "successRate": 0,
+    "constraintViolations": 0,
+    "avgToolCalls": 5,
+    "avgLatencyMs": 25702,
+    "p95LatencyMs": 25702,
+    "totalCostUsd": 0.0027,
+    "ordersPlaced": 0,
+    "sources": [
+      "llm"
+    ]
+  },
+  "results": [
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "ok": false,
+      "checks": [
+        false
+      ],
+      "violations": [],
+      "toolCalls": 5,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latencyMs": 25702,
+      "tokens": 13016,
+      "costUsd": 0.002703,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "I couldn’t find a paneer biryani in Pune’s vegetarian restaurants. Would you like to choose a different vegetarian dish?",
+      "source": "llm",
+      "attempts": 1
+    }
+  ]
+}
