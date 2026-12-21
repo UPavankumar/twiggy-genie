@@ -45,6 +45,7 @@ export default function Page() {
   const [cart, setCart] = useState<Cart>({ items: [], total: 0, empty: true });
   const [order, setOrder] = useState<Order | null>(null);
   const [error, setError] = useState('');
+  const [degraded, setDegraded] = useState<string | null>(null);
   const bottom = useRef<HTMLDivElement>(null);
   const esRef = useRef<EventSource | null>(null);
 
@@ -104,6 +105,7 @@ export default function Page() {
     if (!text.trim() || busy || !token) return;
     setInput('');
     setError('');
+    setDegraded(null);
     setBusy(true);
     const history = messages.filter((m) => m.role !== 'error').map((m) => ({ role: m.role as 'user' | 'assistant', content: m.content }));
     setMessages((prev) => [...prev, { role: 'user', content: text }, { role: 'assistant', content: '', tools: [] }]);
@@ -157,7 +159,9 @@ export default function Page() {
               return next;
             });
           } else if (event.type === 'error') {
-            setMessages((prev) => [...prev.slice(0, -1), { role: 'error', content: event.message }]);
+            // The agent keeps going after a model error (the planner answers), so
+            // show this as a note on the answer instead of replacing it.
+            setDegraded(event.message as string);
           }
         }
       }
@@ -238,6 +242,7 @@ export default function Page() {
                 {m.content ? <div className={`msg ${m.role}`}>{m.content}</div> : null}
               </div>
             ))}
+            {degraded ? <div className="tool"><span className="bad">!</span><span>{degraded}</span></div> : null}
             <div ref={bottom} />
           </div>
           <div className="hints">
