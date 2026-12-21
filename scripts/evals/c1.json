@@ -1,18 +1,17 @@
 {
   "summary": {
     "base": "https://twiggy-genie-zeta.vercel.app",
-    "ranAt": "2026-12-21T11:07:24.484Z",
+    "ranAt": "2026-12-21T11:09:16.242Z",
     "intents": 8,
-    "passed": 4,
-    "successRate": 0.5,
-    "constraintViolations": 0,
-    "avgToolCalls": 3.13,
-    "avgLatencyMs": 4802,
-    "p95LatencyMs": 7564,
+    "passed": 5,
+    "successRate": 0.625,
+    "constraintViolations": 1,
+    "avgToolCalls": 5.38,
+    "avgLatencyMs": 4871,
+    "p95LatencyMs": 9397,
     "totalCostUsd": 0,
-    "ordersPlaced": 2,
+    "ordersPlaced": 4,
     "sources": [
-      "llm",
       "rules"
     ]
   },
@@ -20,16 +19,22 @@
     {
       "id": 1,
       "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
-      "ok": true,
+      "ok": false,
       "checks": [
         true,
         true,
-        true,
+        false,
         true
       ],
-      "violations": [],
-      "toolCalls": 6,
+      "violations": [
+        "total:3720>300"
+      ],
+      "toolCalls": 10,
       "tools": [
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "search_restaurants",
         "search_restaurants",
         "search_restaurants",
         "get_menu",
@@ -37,33 +42,37 @@
         "preview_order",
         "place_order"
       ],
-      "latencyMs": 6193,
+      "latencyMs": 9397,
       "tokens": 0,
       "costUsd": 0,
       "placed": true,
-      "orderTotal": 228,
-      "reply": "I stopped after four tool rounds. Could you say that again more simply?",
-      "source": "llm"
+      "orderTotal": 3720,
+      "reply": "30 item(s) from Biryani Express 31: ₹3,720, about 42 min to 100 Ft Road, Indiranagar, Bengaluru. (Peanut Chikki (Combo) (contains peanut) is off limits for you,",
+      "source": "rules"
     },
     {
       "id": 2,
       "text": "get me a light jain lunch",
-      "ok": false,
+      "ok": true,
       "checks": [
         true,
-        false
+        true
       ],
       "violations": [],
-      "toolCalls": 1,
+      "toolCalls": 5,
       "tools": [
-        "search_restaurants"
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
       ],
-      "latencyMs": 7564,
+      "latencyMs": 5877,
       "tokens": 0,
       "costUsd": 0,
-      "placed": false,
-      "orderTotal": 0,
-      "reply": "What would you like to eat? Name a dish, a cuisine, or a budget and I will take it from there.",
+      "placed": true,
+      "orderTotal": 272,
+      "reply": "1 item(s) from Desi Kitchen 74: ₹272, about 32 min to Linking Road, Bandra West, Mumbai. (I picked Lemon Rice (Special) as the closest match; it is jain.) Shall",
       "source": "rules"
     },
     {
@@ -75,36 +84,40 @@
         false
       ],
       "violations": [],
-      "toolCalls": 1,
+      "toolCalls": 7,
       "tools": [
-        "search_restaurants"
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
       ],
-      "latencyMs": 2967,
+      "latencyMs": 3715,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
-      "orderTotal": 0,
-      "reply": "I could not find anything matching that in Chennai. Want me to widen the budget or try another cuisine?",
+      "orderTotal": 272,
+      "reply": "1 item(s) from Masala Junction 18: ₹272, about 32 min to TTK Road, Alwarpet, Chennai. (I picked Masala Dosa (Large) as the closest match; nothing in it has shel",
       "source": "rules"
     },
     {
       "id": 4,
       "text": "something nice",
-      "ok": false,
+      "ok": true,
       "checks": [
-        false
+        true
       ],
       "violations": [],
-      "toolCalls": 1,
-      "tools": [
-        "search_restaurants"
-      ],
-      "latencyMs": 3456,
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 2899,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
       "orderTotal": 0,
-      "reply": "What would you like to eat? Name a dish, a cuisine, or a budget and I will take it from there.",
+      "reply": "What would you like to eat? Name a dish, a cuisine or a budget?",
       "source": "rules"
     },
     {
@@ -115,17 +128,23 @@
         false
       ],
       "violations": [],
-      "toolCalls": 2,
+      "toolCalls": 8,
       "tools": [
         "search_restaurants",
-        "search_restaurants"
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
       ],
-      "latencyMs": 6042,
+      "latencyMs": 5604,
       "tokens": 0,
       "costUsd": 0,
-      "placed": false,
-      "orderTotal": 0,
-      "reply": "I could not find anything matching that in Pune. Want me to widen the budget or try another cuisine?",
+      "placed": true,
+      "orderTotal": 1000,
+      "reply": "10 item(s) from Coastal Point 47: ₹1,000, about 38 min to FC Road, Shivajinagar, Pune. (I picked Gulab Jamun (Large) as the closest match; it is veg.) Shall I p",
       "source": "rules"
     },
     {
@@ -144,7 +163,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latencyMs": 3092,
+      "latencyMs": 2950,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
@@ -162,15 +181,14 @@
         true
       ],
       "violations": [],
-      "toolCalls": 5,
+      "toolCalls": 4,
       "tools": [
-        "search_restaurants",
         "search_restaurants",
         "get_menu",
         "add_to_cart",
         "preview_order"
       ],
-      "latencyMs": 3378,
+      "latencyMs": 2948,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
@@ -194,7 +212,7 @@
         "preview_order",
         "place_order"
       ],
-      "latencyMs": 5725,
+      "latencyMs": 5575,
       "tokens": 0,
       "costUsd": 0,
       "placed": true,

@@ -9,6 +9,7 @@ export type SessionUser = {
   diet: string;
   allergens: string[];
   budget: number | null;
+  budget_cap: number | null;
   city: string;
   address_line: string;
   lat: number;
@@ -48,7 +49,7 @@ export async function createSession(userId: string, days = 30): Promise<string> 
 export async function userFromToken(token: string | undefined | null): Promise<SessionUser | null> {
   if (!token) return null;
   const row = await one<SessionUser>(
-    `select u.id, u.email, u.name, u.phone, u.diet, u.allergens, u.budget, u.city,
+    `select u.id, u.email, u.name, u.phone, u.diet, u.allergens, u.budget, u.budget_cap, u.city,
             u.address_line, u.lat, u.lng, u.is_eval
        from sessions s join users u on u.id = s.user_id
       where s.token_hash = $1 and s.expires_at > now()`,
@@ -70,7 +71,7 @@ export async function userFromRequest(req: Request): Promise<SessionUser | null>
 
 export async function userFromId(id: string): Promise<SessionUser | null> {
   return one<SessionUser>(
-    `select id, email, name, phone, diet, allergens, budget, city, address_line, lat, lng, is_eval
+    `select id, email, name, phone, diet, allergens, budget, budget_cap, city, address_line, lat, lng, is_eval
        from users where id = $1`,
     [id],
   );

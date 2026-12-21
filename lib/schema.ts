@@ -19,9 +19,12 @@ create table if not exists users (
   address_line  text not null default '100 Ft Road, Indiranagar, Bengaluru',
   lat           double precision not null default 12.9719,
   lng           double precision not null default 77.6412,
+  budget_cap    integer,
   is_eval       boolean not null default false,
   created_at    timestamptz not null default now()
 );
+
+alter table users add column if not exists budget_cap integer;
 
 create table if not exists sessions (
   token_hash text primary key,

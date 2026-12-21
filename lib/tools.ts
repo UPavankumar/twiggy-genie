@@ -271,6 +271,8 @@ export async function previewOrder(_args: Record<string, unknown>, ctx: ToolCtx)
     delivery_fee: 0,
     eta_minutes: view.eta_minutes,
     needs_budget_ack: needsAck,
+    budget_cap: user.budget_cap,
+    over_budget_cap: user.budget_cap != null && total > user.budget_cap,
     summary: `${view.item_count} item(s) from ${view.restaurant?.name}: ${money(total)}, about ${view.eta_minutes} min to ${user.address_line}.`,
     next_step: needsAck
       ? `The total is ${money(total)}, above ${money(HIGH_VALUE_LIMIT)}. Ask the user to confirm this amount explicitly, then call place_order with budget_ack=true.`
@@ -293,6 +295,12 @@ export async function placeOrder(args: Record<string, unknown>, ctx: ToolCtx) {
   if (!conf) return fail('confirmation_invalid', 'That confirmation id does not exist for this user. Call preview_order again.');
   if (conf.consumed_at) return fail('confirmation_used', 'That confirmation was already used to place an order. Call preview_order again.');
   if (conf.expired) return fail('confirmation_expired', 'That confirmation expired after 15 minutes. Call preview_order again.');
+  if (user.budget_cap != null && conf.total > user.budget_cap) {
+    return fail(
+      'budget_exceeded',
+      `The user said ${money(user.budget_cap)} and this order is ${money(conf.total)}. Drop something or find a cheaper dish; do not place it.`,
+    );
+  }
   if (conf.needs_budget_ack && args.budget_ack !== true) {
     return fail('needs_budget_ack', `Total ${money(conf.total)} is above ${money(HIGH_VALUE_LIMIT)}. Ask the user to confirm the amount, then retry with budget_ack=true.`);
   }

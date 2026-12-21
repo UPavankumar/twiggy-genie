@@ -1,4 +1,5 @@
-import { runAgent } from '@/lib/agent';
+import { parseBudgetCap, runAgent } from '@/lib/agent';
+import { q } from '@/lib/db';
 import { json, withUser } from '@/lib/http';
 
 export const runtime = 'nodejs';
@@ -21,6 +22,11 @@ export async function POST(req: Request) {
   };
   const message = String(body.message ?? '').trim();
   if (!message) return json({ ok: false, error: { code: 'empty_message', message: 'Say what you want to eat.' } }, 400);
+
+  // A budget the user states is a hard cap enforced by the tools, not a hint the
+  // model may or may not honour. Cleared when the message names no budget.
+  await q('update users set budget_cap = $2 where id = $1', [auth.user.id, parseBudgetCap(message)]);
+  auth.user.budget_cap = parseBudgetCap(message);
 
   if (body.stream === false) {
     const events: unknown[] = [];

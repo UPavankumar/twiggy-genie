@@ -51,7 +51,10 @@ export function systemPrompt(user: SessionUser, state: string): string {
     '',
     `The user: ${user.name}. City: ${user.city}. Delivery address: ${user.address_line}.`,
     `Diet: ${user.diet}. Allergens: ${user.allergens.length ? user.allergens.join(', ') : 'none'}.` +
-      (user.budget ? ` Usual budget: about ${money(user.budget)} per order.` : ''),
+      (user.budget ? ` Usual budget: about ${money(user.budget)} per order.` : '') +
+      (user.budget_cap != null
+        ? ` The budget in the current request is ${money(user.budget_cap)} and it is enforced in code: place_order refuses any total above it.`
+        : ''),
     '',
     'Current state, from the database:',
     state,
@@ -248,6 +251,15 @@ const STOP = new Set([
   'seven', 'eight', 'nine', 'ten', 'yes', 'yeah', 'ok', 'okay', 'sure', 'confirm', 'go', 'ahead',
 ]);
 
+/** A budget the user states in their own words: "under 300", "below Rs 500", "max 250", "₹400". */
+export function parseBudgetCap(message: string): number | null {
+  const text = message.toLowerCase();
+  const m =
+    /(?:under|below|less than|max|upto|up to|within)\s*(?:rs\.?|₹)?\s*(\d{3,5})/.exec(text) ||
+    /(?:rs\.?|₹)\s*(\d{3,5})/.exec(text);
+  return m ? Number(m[1]) : null;
+}
+
 /** Which of the user's words actually name something in the catalogue? */
 async function catalogueTokens(tokens: string[]): Promise<string[]> {
   if (!tokens.length) return [];
@@ -326,9 +338,7 @@ async function* ruleBased(
   }
 
   // 2. Structure: budget and quantity.
-  const budgetMatch =
-    /(?:under|below|less than|max|upto|up to)\s*(?:rs\.?|₹)?\s*(\d{3,5})/.exec(text) || /(?:rs\.?|₹)\s*(\d{3,5})/.exec(text);
-  const maxPrice = budgetMatch ? Number(budgetMatch[1]) : null;
+  const maxPrice = parseBudgetCap(message);
   const forN = /\bfor\s+(two|three|four|2|3|4|5)\b/.exec(text);
   const countMatch = /\b(\d{1,2})\s+(?:x\s+)?[a-z]/.exec(text);
   const qty = Math.min(

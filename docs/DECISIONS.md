@@ -68,3 +68,8 @@ Keep this current as the build goes; it is the script for the 20 minute walkthro
 - **Holdout evals.** Intents 1-28 are the tuning set; intents 29-40 are never run while tuning and get one
   final pass, reported next to the tuning number. Note honestly that the 40 intents are 13 patterns spread
   across six cities, so the holdout is unseen *instances*, not unseen *kinds* of request.
+- **A stated budget is a cap in the database, not a hint in the prompt.** The eval caught the agent
+  placing a Rs 3,720 order after being told "under 300", because `budget_ack` was something the model
+  could simply assert. Now `/api/chat` parses the budget out of the user's own words, stores it on the
+  user row, and `place_order` refuses anything above it with `budget_exceeded`. The model cannot talk
+  its way past that, which is the whole point of putting guardrails in code.
