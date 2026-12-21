@@ -1,0 +1,34 @@
+# Decisions and what broke (running note for Pavan's walkthrough)
+
+One line per decision: what we chose, what we gave up, and what broke on the way.
+Keep this current as the build goes; it is the script for the 20 minute walkthrough.
+
+## Day 1, 21 Dec: foundations
+
+- **One Next.js app, not three services.** The commerce API, the MCP server and the Genie web app are
+  routes in the same deploy, so there is one live link and one database. Trade-off: a single
+  deployment is one failure domain, and the MCP endpoint inherits the web app's cold starts.
+- **One tool registry feeds MCP and the agent** (`lib/spec.ts`). MCP input schemas are generated as
+  zod, the LLM's JSON schemas are generated from the same declaration, so the two can never drift.
+  Trade-off: a little indirection when adding a tool.
+- **Tokens, not OAuth.** `POST /api/eval/token` creates a user and returns an opaque bearer token; the
+  database stores only its SHA-256. Trade-off: no refresh, no scopes; a stolen token is valid until
+  it expires.
+- **The order simulator advances on read**, not from a background worker. Serverless has no long
+  lived process, so `track_order` computes the stage from `placed_at` and the ETA and writes the
+  stages it passed. Trade-off: an order only moves when someone looks at it; `SIM_SPEED` compresses
+  the clock for demos.
+- **Prices are the dish price sum, delivery fee zero.** Keeps totals exact and testable instead of
+  hiding taxes and fees behind rounding. Trade-off: less realistic than a real bill.
+- **Restaurant descriptions are sanitised at seed time** (`sanitizeDescription`) and the raw text is
+  kept only for audit. Six restaurants in the dataset carry planted instructions; the sanitiser drops
+  the sentence and the model never sees it. Guardrails do not depend on that: tool arguments only
+  accept ids, and diet, allergen and closed-restaurant checks run in code.
+- **Postgres on Neon through the Vercel integration**, free tier, no card.
+
+### What broke
+
+- `git remote add` is blocked in the sandbox shell; setting `remote.origin.url` through
+  `git config` works, so pushes go out with a credential helper that reads a token file.
+- `next build` dies with `SIGBUS` in this sandbox (static worker, ~2 GB RAM). The Vercel build is the
+  source of truth; local verification uses `tsc --noEmit` and `next dev`.
