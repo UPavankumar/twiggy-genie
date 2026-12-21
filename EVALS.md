@@ -9,6 +9,18 @@ Two numbers, because the tuning set and the holdout are not the same thing.
 
 The holdout intents were never run while the agent was being fixed. They were run once, at the end, and these are the numbers.
 
+## The measurement ceiling (why the model-only run is not finished)
+
+Groq's free tier allows **100 requests per day** per organisation, on top of 8,000 tokens per minute.
+A full 40-intent run needs about 50-55 model requests, so it is one day of quota with nothing else
+touching the key. The numbers above were produced while the quota was being spent, which is exactly why
+most turns fell to the planner. `node scripts/evals/run.mjs` with `require_model` set is the model-only
+measurement; it is the same script, the same checks, no planner rescue.
+
+Model-only results banked so far: intents 1, 2, 3, 4, 6 and 7 pass on the model alone. Intent 5 cannot
+pass for a data reason: there is no paneer biryani anywhere in Pune in the dataset (68 exist, none in
+Pune), so the request has no safe answer and the agent correctly offers alternatives.
+
 ## Read this before trusting the number
 
 - The 40 sample intents are 13 request patterns spread across six cities, so the holdout is twelve **unseen instances**, not twelve unseen kinds of request. A high holdout score says the fixes generalised across cities, not that the agent handles anything a user might type.
