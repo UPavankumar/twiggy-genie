@@ -83,7 +83,7 @@ export async function currentState(user: SessionUser): Promise<string> {
   return lines.join('\n');
 }
 
-async function callGroq(messages: Msg[], tools: unknown, onToken?: (t: string) => void) {
+async function callGroq(messages: Msg[], tools: unknown, onToken?: (t: string) => void, measureOnly = false) {
   // Groq tells us exactly how long the token bucket needs ("try again in 8.1s"),
   // so wait that long rather than guessing. One retry on the big model, one on the
   // smaller model (separate bucket), then the caller decides what to do next.
@@ -102,7 +102,7 @@ async function callGroq(messages: Msg[], tools: unknown, onToken?: (t: string) =
       const hint = /try again in ([\d.]+)\s*s/i.exec(message);
       const wait = Math.min(20000, hint ? Math.ceil(Number(hint[1]) * 1000) + 800 : 3000);
       // In measurement mode the caller does the waiting and retrying, so one pass per model.
-      if (step.retry && options.allowPlanner !== false) await new Promise((r) => setTimeout(r, wait));
+      if (step.retry && !measureOnly) await new Promise((r) => setTimeout(r, wait));
     }
   }
   throw lastError instanceof Error ? lastError : new Error('Groq call failed');
@@ -195,7 +195,7 @@ export async function* runAgent(
   try {
     for (let round = 0; round < 7; round++) {
       const pending: string[] = [];
-      const { content, calls, usage: u } = await callGroq(messages, openAiTools(), (t) => pending.push(t));
+      const { content, calls, usage: u } = await callGroq(messages, openAiTools(), (t) => pending.push(t), options.allowPlanner === false);
       usage.prompt_tokens += u.prompt_tokens;
       usage.completion_tokens += u.completion_tokens;
       if (calls.length === 0) {
