@@ -33,7 +33,7 @@ export function haversineKm(
 }
 
 /**
- * Delivery travel time. A Bengaluru two-wheeler rider averages ~24 km/h door to door,
+ * Delivery travel time. A Bengaluru two-wheeler rider averages ~30 km/h door to door,
  * including parking and the lift. Floored at 5 minutes so a next-door kitchen still
  * reads like a real delivery.
  */
@@ -42,7 +42,7 @@ export function travelMinutes(
   to: { lat: number; lng: number },
 ): number {
   const km = haversineKm(from, to);
-  return Math.max(5, Math.round((km / 24) * 60));
+  return Math.max(5, Math.round((km / 30) * 60));
 }
 
 export function etaMinutes(

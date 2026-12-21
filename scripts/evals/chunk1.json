@@ -1,0 +1,178 @@
+{
+  "summary": {
+    "base": "https://twiggy-genie-zeta.vercel.app",
+    "ranAt": "2026-12-21T09:48:05.611Z",
+    "intents": 8,
+    "passed": 2,
+    "successRate": 0.25,
+    "constraintViolations": 0,
+    "avgToolCalls": 0.38,
+    "avgLatencyMs": 918,
+    "p95LatencyMs": 2429,
+    "totalCostUsd": 0.00165,
+    "ordersPlaced": 0,
+    "sources": [
+      "llm",
+      "unknown"
+    ]
+  },
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "ok": false,
+      "checks": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "violations": [],
+      "toolCalls": 2,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latencyMs": 2429,
+      "tokens": 5573,
+      "costUsd": 0.00111375,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "Would you like to raise the price limit or allow a slightly longer delivery time?",
+      "source": "llm"
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "ok": false,
+      "checks": [
+        true,
+        false
+      ],
+      "violations": [],
+      "toolCalls": 1,
+      "tools": [
+        "search_restaurants"
+      ],
+      "latencyMs": 1450,
+      "tokens": 1313,
+      "costUsd": 0.00026294999999999997,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "Do you have a preferred cuisine or any specific dish you’d like for your Jain lunch?",
+      "source": "llm"
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "ok": false,
+      "checks": [
+        true,
+        false
+      ],
+      "violations": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 383,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "",
+      "source": "unknown"
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "ok": false,
+      "checks": [
+        false
+      ],
+      "violations": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 359,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "",
+      "source": "unknown"
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "ok": false,
+      "checks": [
+        false
+      ],
+      "violations": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 589,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "",
+      "source": "unknown"
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 617,
+      "tokens": 1333,
+      "costUsd": 0.00027495,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "How many dishes would you like to order?",
+      "source": "llm"
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "ok": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 344,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "",
+      "source": "unknown"
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "ok": false,
+      "checks": [
+        false
+      ],
+      "violations": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 1171,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "",
+      "source": "unknown"
+    }
+  ]
+}

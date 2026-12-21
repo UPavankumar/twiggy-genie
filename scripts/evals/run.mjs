@@ -5,7 +5,7 @@
  * latency and cost.
  *
  *   node scripts/evals/run.mjs                       # all 40, against production
- *   node scripts/evals/run.mjs --limit 25            # first 25
+ *   node scripts/evals/run.mjs --from 1 --to 15      # a chunk, for slow networks
  *   BASE_URL=http://localhost:3000 node scripts/evals/run.mjs
  *
  * Every intent gets a fresh user from POST /api/eval/token, then one chat turn.
@@ -20,9 +20,11 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
 const BASE = process.env.BASE_URL || 'https://twiggy-genie-zeta.vercel.app';
 const args = process.argv.slice(2);
-const limitArg = args.indexOf('--limit');
-const LIMIT = limitArg >= 0 ? Number(args[limitArg + 1]) : 40;
-const intents = JSON.parse(readFileSync(join(root, 'data', 'intents.json'), 'utf8')).slice(0, LIMIT);
+const flag = (name, fallback) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : fallback; };
+const FROM = Number(flag('--from', '1'));
+const TO = Number(flag('--to', '40'));
+const OUT = flag('--out', 'results.json');
+const intents = JSON.parse(readFileSync(join(root, 'data', 'intents.json'), 'utf8')).filter((i) => i.id >= FROM && i.id <= TO);
 
 async function api(path, body, token) {
   const res = await fetch(`${BASE}${path}`, {
@@ -123,6 +125,7 @@ async function runIntent(intent) {
 
 const results = [];
 for (const intent of intents) {
+  await new Promise((r) => setTimeout(r, 500)); // stay under the LLM rate limit
   process.stdout.write(`#${intent.id} ${intent.text.slice(0, 48)}... `);
   try {
     const r = await runIntent(intent);
@@ -149,5 +152,5 @@ const summary = {
   ordersPlaced: results.filter((r) => r.placed).length,
   sources: [...new Set(results.map((r) => r.source).filter(Boolean))],
 };
-writeFileSync(join(here, 'results.json'), JSON.stringify({ summary, results }, null, 2));
+writeFileSync(join(here, OUT), JSON.stringify({ summary, results }, null, 2));
 console.log('\n' + JSON.stringify(summary, null, 2));

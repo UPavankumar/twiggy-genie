@@ -42,3 +42,10 @@ Keep this current as the build goes; it is the script for the 20 minute walkthro
   30 minutes" request had no answer. Now the listing advertises the fastest dish's prep time at 24 km/h
   door to door (floored at 5 minutes), while the cart uses the slowest dish in it, which is the honest
   number for what the user actually ordered.
+- **The agent asked too many questions.** First live runs had it stopping to ask "which cuisine?" on
+  requests like "jain lunch" or "chicken biryani for two", which is polite but useless. The prompt now
+  tells it to choose and preview when the request already carries a diet, budget, cuisine or meal, and
+  to ask only when the request could mean genuinely different meals or refers to something that does
+  not exist yet ("make it two" with an empty cart).
+- **Groq rate limits during evals**: the eval script now spaces intents 500 ms apart and the agent
+  retries a 429 or 5xx three times with backoff, instead of dropping the turn.
