@@ -1,14 +1,14 @@
 {
   "summary": {
     "base": "https://twiggy-genie-zeta.vercel.app",
-    "ranAt": "2026-12-21T10:20:01.730Z",
+    "ranAt": "2026-12-21T11:07:24.484Z",
     "intents": 8,
-    "passed": 5,
-    "successRate": 0.625,
+    "passed": 4,
+    "successRate": 0.5,
     "constraintViolations": 0,
-    "avgToolCalls": 3.5,
-    "avgLatencyMs": 4572,
-    "p95LatencyMs": 6263,
+    "avgToolCalls": 3.13,
+    "avgLatencyMs": 4802,
+    "p95LatencyMs": 7564,
     "totalCostUsd": 0,
     "ordersPlaced": 2,
     "sources": [
@@ -20,34 +20,10 @@
     {
       "id": 1,
       "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
-      "ok": false,
-      "checks": [
-        true,
-        true,
-        true,
-        false
-      ],
-      "violations": [],
-      "toolCalls": 4,
-      "tools": [
-        "search_restaurants",
-        "search_restaurants",
-        "get_menu",
-        "search_restaurants"
-      ],
-      "latencyMs": 6210,
-      "tokens": 0,
-      "costUsd": 0,
-      "placed": false,
-      "orderTotal": 0,
-      "reply": "I stopped after four tool rounds. Could you say that again more simply?",
-      "source": "llm"
-    },
-    {
-      "id": 2,
-      "text": "get me a light jain lunch",
       "ok": true,
       "checks": [
+        true,
+        true,
         true,
         true
       ],
@@ -61,12 +37,33 @@
         "preview_order",
         "place_order"
       ],
-      "latencyMs": 6263,
+      "latencyMs": 6193,
       "tokens": 0,
       "costUsd": 0,
       "placed": true,
-      "orderTotal": 272,
-      "reply": "1 item(s) from Desi Kitchen 74: ₹272, about 32 min to Linking Road, Bandra West, Mumbai. Shall I place the order?",
+      "orderTotal": 228,
+      "reply": "I stopped after four tool rounds. Could you say that again more simply?",
+      "source": "llm"
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "ok": false,
+      "checks": [
+        true,
+        false
+      ],
+      "violations": [],
+      "toolCalls": 1,
+      "tools": [
+        "search_restaurants"
+      ],
+      "latencyMs": 7564,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "What would you like to eat? Name a dish, a cuisine, or a budget and I will take it from there.",
       "source": "rules"
     },
     {
@@ -82,7 +79,7 @@
       "tools": [
         "search_restaurants"
       ],
-      "latencyMs": 3005,
+      "latencyMs": 2967,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
@@ -93,21 +90,21 @@
     {
       "id": 4,
       "text": "something nice",
-      "ok": true,
+      "ok": false,
       "checks": [
-        true
+        false
       ],
       "violations": [],
       "toolCalls": 1,
       "tools": [
         "search_restaurants"
       ],
-      "latencyMs": 3153,
+      "latencyMs": 3456,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
       "orderTotal": 0,
-      "reply": "Sure, what are you in the mood for: a cuisine, a dish, or a budget?",
+      "reply": "What would you like to eat? Name a dish, a cuisine, or a budget and I will take it from there.",
       "source": "rules"
     },
     {
@@ -123,7 +120,7 @@
         "search_restaurants",
         "search_restaurants"
       ],
-      "latencyMs": 5885,
+      "latencyMs": 6042,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
@@ -140,20 +137,19 @@
         true
       ],
       "violations": [],
-      "toolCalls": 5,
+      "toolCalls": 4,
       "tools": [
-        "search_restaurants",
         "search_restaurants",
         "get_menu",
         "add_to_cart",
         "preview_order"
       ],
-      "latencyMs": 3217,
+      "latencyMs": 3092,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
-      "orderTotal": 124,
-      "reply": "1 item(s) from Biryani Express 31: ₹124, about 42 min to 100 Ft Road, Indiranagar, Bengaluru. Shall I place the order?",
+      "orderTotal": 184,
+      "reply": "1 item(s) from Chaat House 49: ₹184, about 47 min to 100 Ft Road, Indiranagar, Bengaluru. (I picked Jeera Rice as the closest match; nothing in it has peanut.) ",
       "source": "rules"
     },
     {
@@ -166,19 +162,20 @@
         true
       ],
       "violations": [],
-      "toolCalls": 4,
+      "toolCalls": 5,
       "tools": [
+        "search_restaurants",
         "search_restaurants",
         "get_menu",
         "add_to_cart",
         "preview_order"
       ],
-      "latencyMs": 2935,
+      "latencyMs": 3378,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
       "orderTotal": 124,
-      "reply": "1 item(s) from Biryani Express 31: ₹124, about 29 min to 100 Ft Road, Indiranagar, Bengaluru. Shall I place the order?",
+      "reply": "1 item(s) from Biryani Express 31: ₹124, about 29 min to 100 Ft Road, Indiranagar, Bengaluru. (I picked Peanut Chikki (Combo) as the closest match; nothing in i",
       "source": "rules"
     },
     {
@@ -197,12 +194,12 @@
         "preview_order",
         "place_order"
       ],
-      "latencyMs": 5905,
+      "latencyMs": 5725,
       "tokens": 0,
       "costUsd": 0,
       "placed": true,
       "orderTotal": 368,
-      "reply": "2 item(s) from Masala Cafe 68: ₹368, about 35 min to Linking Road, Bandra West, Mumbai. Shall I place the order?",
+      "reply": "2 item(s) from Masala Cafe 68: ₹368, about 38 min to Linking Road, Bandra West, Mumbai. Shall I place the order?",
       "source": "rules"
     }
   ]

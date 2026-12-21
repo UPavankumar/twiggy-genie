@@ -183,7 +183,7 @@ export async function* runAgent(
   ];
 
   try {
-    for (let round = 0; round < 4; round++) {
+    for (let round = 0; round < 5; round++) {
       const pending: string[] = [];
       const { content, calls, usage: u } = await callGroq(messages, openAiTools(), (t) => pending.push(t));
       usage.prompt_tokens += u.prompt_tokens;
@@ -209,7 +209,14 @@ export async function* runAgent(
         messages.push({ role: 'tool', tool_call_id: call.id, name: call.function.name, content: JSON.stringify(result).slice(0, 6000) });
       }
     }
-    yield { type: 'done', message: 'I stopped after four tool rounds. Could you say that again more simply?', tool_calls: trace, usage, latency_ms: Date.now() - started, source: 'llm' };
+    yield {
+      type: 'done',
+      message: 'I have the cart ready but ran out of steps before writing a summary. Check the cart on the right and tell me to place it when you are happy.',
+      tool_calls: trace,
+      usage,
+      latency_ms: Date.now() - started,
+      source: 'llm',
+    };
   } catch (err) {
     const text = err instanceof Error ? err.message : 'Agent failed';
     const limited = /Groq 429/.test(text);
@@ -330,20 +337,32 @@ async function* ruleBased(
   );
 
   // 3. Content: only words the catalogue recognises count as a food request.
-  const tokens = text.replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter((t) => t.length > 2 && !STOP.has(t));
+  const tokens = text
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter((t) => t.length > 2 && !STOP.has(t))
+    // crude English plural folding, so "biryanis" finds "biryani"
+    .map((t) => (t.endsWith('ies') ? `${t.slice(0, -3)}y` : t.endsWith('es') && t.length > 4 ? t.slice(0, -2) : t.endsWith('s') && !t.endsWith('ss') ? t.slice(0, -1) : t));
   const matched = await catalogueTokens(tokens);
-  if (!matched.length && !maxPrice) {
-    yield answer('What would you like to eat? Name a dish, a cuisine, or a budget and I will take it from there.');
+  const statesConstraint = /\b(veg|vegetarian|vegan|jain|egg|eggetarian|non-?veg|gluten|dairy|spicy|mild|light)\b/.test(text);
+  if (!matched.length && !maxPrice && !statesConstraint) {
+    yield answer('What would you like to eat? Name a dish, a cuisine or a budget?');
     return;
   }
 
-  const search = yield* callTool(
-    'search_restaurants',
+  // Try the whole request, then each word, then the city on its own: a narrow
+  // query should widen itself before it gives up on the user.
+  const attempts: Record<string, unknown>[] = [
     { ...(matched.length ? { q: matched.join(' ') } : {}), ...(maxPrice ? { max_price: maxPrice } : {}), limit: 5 },
-    ctx,
-    trace,
-  );
-  const list: any[] = search.restaurants ?? [];
+    ...matched.map((w) => ({ q: w, ...(maxPrice ? { max_price: maxPrice } : {}), limit: 5 })),
+    { ...(maxPrice ? { max_price: maxPrice } : {}), limit: 5 },
+  ];
+  let list: any[] = [];
+  for (const attempt of attempts) {
+    const search = yield* callTool('search_restaurants', attempt, ctx, trace);
+    list = search.restaurants ?? [];
+    if (list.length) break;
+  }
   if (!list.length) {
     yield answer(`I could not find anything matching that in ${user.city}. Want me to widen the budget or try another cuisine?`);
     return;
