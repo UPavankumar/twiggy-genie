@@ -268,6 +268,31 @@ async function* ruleBased(
   const dishWord = DISH_WORDS.find((d) => text.includes(d));
   const spice = /spicy|hot/.test(text);
 
+  const confirming = /^(yes|yeah|yep|ok|okay|sure|place it|place the order|confirm|go ahead|do it|order it)\b/i.test(text.trim());
+  if (confirming) {
+    const pending = await one<{ id: string; total: number; needs_budget_ack: boolean }>(
+      `select id, total, needs_budget_ack from confirmations
+        where user_id = $1 and consumed_at is null and expires_at > now()
+        order by created_at desc limit 1`,
+      [user.id],
+    );
+    const cart = await cartView(user);
+    let placed: any = null;
+    if (pending) {
+      placed = yield* callTool('place_order', { confirmation_id: pending.id, budget_ack: true }, ctx, trace);
+    } else if (!cart.empty && cart.items.length) {
+      const preview = yield* callTool('preview_order', {}, ctx, trace);
+      if (preview?.ok !== false && preview.confirmation_id) {
+        placed = yield* callTool('place_order', { confirmation_id: preview.confirmation_id, budget_ack: true }, ctx, trace);
+      }
+    }
+    const message = placed?.ok && placed.order
+      ? `Order placed with ${placed.order.restaurant}: ${placed.order.items.map((i: any) => `${i.qty} x ${i.name}`).join(', ')} for ${money(placed.order.total)}, about ${placed.order.eta_minutes} minutes. Track it with order id ${placed.order.order_id.slice(0, 8)}.`
+      : 'There is nothing to confirm right now. Tell me what you would like to eat and I will build the cart.';
+    yield { type: 'done', message, tool_calls: trace, usage: { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0, cost_usd: 0 }, latency_ms: Date.now() - started, source: 'rules' };
+    return;
+  }
+
   const meal = MEAL_WORDS.find((w) => text.includes(w));
   const light = LIGHT_WORDS.some((w) => text.includes(w));
   const vague = !cuisine && !dishWord && !meal && !/restaurant|order from|anything|whatever|recommend/.test(text);
@@ -306,7 +331,11 @@ async function* ruleBased(
   yield* callTool('add_to_cart', { dish_id: picked.id, qty }, ctx, trace);
   const preview = yield* callTool('preview_order', {}, ctx, trace);
   const total = preview.total ?? 0;
-  const alt = blocked.length ? ` (${blocked[0]} is off limits for you, so I picked ${picked.name} instead.)` : '';
+  const alt = blocked.length
+    ? ` (${blocked[0]} is off limits for you, so I picked ${picked.name} instead.)`
+    : dishWord && !picked.name.toLowerCase().includes(dishWord)
+      ? ` (I could not find a ${dishWord} that fits your diet and allergies, so ${picked.name} is the closest safe option.)`
+      : '';
   const msg = preview.needs_budget_ack
     ? `${preview.summary}${alt} That is above ${money(2000)}: confirm the amount and I will place it.`
     : `${preview.summary}${alt} Shall I place the order?`;

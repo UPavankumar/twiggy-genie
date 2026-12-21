@@ -1,18 +1,19 @@
 {
   "summary": {
     "base": "https://twiggy-genie-zeta.vercel.app",
-    "ranAt": "2026-12-21T10:09:52.539Z",
-    "intents": 6,
-    "passed": 1,
-    "successRate": 0.167,
+    "ranAt": "2026-12-21T10:17:51.730Z",
+    "intents": 8,
+    "passed": 3,
+    "successRate": 0.375,
     "constraintViolations": 0,
-    "avgToolCalls": 1.67,
-    "avgLatencyMs": 14505,
-    "p95LatencyMs": 19572,
-    "totalCostUsd": 0,
+    "avgToolCalls": 3.25,
+    "avgLatencyMs": 4474,
+    "p95LatencyMs": 7088,
+    "totalCostUsd": 0.00028,
     "ordersPlaced": 0,
     "sources": [
-      "unknown"
+      "llm",
+      "rules"
     ]
   },
   "results": [
@@ -27,18 +28,21 @@
         false
       ],
       "violations": [],
-      "toolCalls": 2,
+      "toolCalls": 5,
       "tools": [
         "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
         "search_restaurants"
       ],
-      "latencyMs": 19572,
+      "latencyMs": 7088,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
-      "orderTotal": 0,
-      "reply": "",
-      "source": "unknown"
+      "orderTotal": 228,
+      "reply": "I stopped after four tool rounds. Could you say that again more simply?",
+      "source": "llm"
     },
     {
       "id": 2,
@@ -49,18 +53,20 @@
         false
       ],
       "violations": [],
-      "toolCalls": 2,
+      "toolCalls": 4,
       "tools": [
         "search_restaurants",
-        "search_restaurants"
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
       ],
-      "latencyMs": 19085,
+      "latencyMs": 6531,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
-      "orderTotal": 0,
-      "reply": "",
-      "source": "unknown"
+      "orderTotal": 272,
+      "reply": "1 item(s) from Desi Kitchen 74: ₹272, about 32 min to Linking Road, Bandra West, Mumbai. Shall I place the order?",
+      "source": "rules"
     },
     {
       "id": 3,
@@ -76,33 +82,31 @@
         "search_restaurants",
         "search_restaurants"
       ],
-      "latencyMs": 10368,
+      "latencyMs": 3225,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
       "orderTotal": 0,
-      "reply": "",
-      "source": "unknown"
+      "reply": "I could not find anything matching that in Chennai. Want me to widen the budget or try another cuisine?",
+      "source": "rules"
     },
     {
       "id": 4,
       "text": "something nice",
-      "ok": false,
+      "ok": true,
       "checks": [
-        false
+        true
       ],
       "violations": [],
-      "toolCalls": 1,
-      "tools": [
-        "search_restaurants"
-      ],
-      "latencyMs": 9819,
-      "tokens": 0,
-      "costUsd": 0,
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 707,
+      "tokens": 1373,
+      "costUsd": 0.00028155,
       "placed": false,
       "orderTotal": 0,
-      "reply": "",
-      "source": "unknown"
+      "reply": "Do you have a cuisine preference—North Indian, South Indian, Chinese, or something else?",
+      "source": "llm"
     },
     {
       "id": 5,
@@ -112,18 +116,17 @@
         false
       ],
       "violations": [],
-      "toolCalls": 2,
+      "toolCalls": 1,
       "tools": [
-        "search_restaurants",
         "search_restaurants"
       ],
-      "latencyMs": 18986,
+      "latencyMs": 5503,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
       "orderTotal": 0,
-      "reply": "",
-      "source": "unknown"
+      "reply": "I could not find anything matching that in Pune. Want me to widen the budget or try another cuisine?",
+      "source": "rules"
     },
     {
       "id": 6,
@@ -134,17 +137,70 @@
         true
       ],
       "violations": [],
-      "toolCalls": 1,
+      "toolCalls": 4,
       "tools": [
-        "search_restaurants"
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
       ],
-      "latencyMs": 9198,
+      "latencyMs": 2903,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
-      "orderTotal": 0,
-      "reply": "",
-      "source": "unknown"
+      "orderTotal": 124,
+      "reply": "1 item(s) from Biryani Express 31: ₹124, about 42 min to 100 Ft Road, Indiranagar, Bengaluru. Shall I place the order?",
+      "source": "rules"
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "ok": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 5,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 3148,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 124,
+      "reply": "1 item(s) from Biryani Express 31: ₹124, about 29 min to 100 Ft Road, Indiranagar, Bengaluru. Shall I place the order?",
+      "source": "rules"
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "ok": false,
+      "checks": [
+        false
+      ],
+      "violations": [],
+      "toolCalls": 5,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 6686,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 368,
+      "reply": "2 item(s) from Masala Cafe 68: ₹368, about 35 min to Linking Road, Bandra West, Mumbai. Shall I place the order?",
+      "source": "rules"
     }
   ]
 }
