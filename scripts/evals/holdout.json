@@ -1,0 +1,321 @@
+{
+  "summary": {
+    "base": "https://twiggy-genie-zeta.vercel.app",
+    "ranAt": "2026-12-21T11:15:52.768Z",
+    "intents": 12,
+    "passed": 12,
+    "successRate": 1,
+    "constraintViolations": 0,
+    "avgToolCalls": 5.5,
+    "avgLatencyMs": 3341,
+    "p95LatencyMs": 5652,
+    "totalCostUsd": 0,
+    "ordersPlaced": 2,
+    "sources": [
+      "rules"
+    ]
+  },
+  "results": [
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "ok": true,
+      "checks": [
+        true
+      ],
+      "violations": [],
+      "toolCalls": 9,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latencyMs": 5652,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": true,
+      "orderTotal": 456,
+      "reply": "2 item(s) from Masala Kitchen 17: ₹456, about 28 min to FC Road, Shivajinagar, Pune. Shall I place the order?",
+      "source": "rules"
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 8,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 2886,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "1 item(s) from Masala Junction 18: ₹272, about 47 min to TTK Road, Alwarpet, Chennai. (I could not find a safe  in Chennai, so Idli Sambar (Large) is what I wou",
+      "source": "rules"
+    },
+    {
+      "id": 31,
+      "text": "chinese food, I am allergic to soy",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 4,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu"
+      ],
+      "latencyMs": 2883,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "Nothing I found fits your diet and allergies, so I did not add anything. Want me to try a different cuisine?",
+      "source": "rules"
+    },
+    {
+      "id": 32,
+      "text": "make it two",
+      "ok": true,
+      "checks": [
+        true
+      ],
+      "violations": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 2874,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "What would you like to eat? Name a dish, a cuisine or a budget?",
+      "source": "rules"
+    },
+    {
+      "id": 33,
+      "text": "egg fried rice please",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 8,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 2885,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "1 item(s) from Dragon Express 9: ₹341, about 45 min to Hauz Khas Village, New Delhi. (nothing in it has egg.) Shall I place the order?",
+      "source": "rules"
+    },
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 3,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latencyMs": 2881,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "I could not find anything matching that in Hyderabad. Want me to widen the budget or try another cuisine?",
+      "source": "rules"
+    },
+    {
+      "id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "ok": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 8,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 2934,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "1 item(s) from Coastal Point 47: ₹126, about 43 min to FC Road, Shivajinagar, Pune. (I could not find a safe  in Pune, so Peanut Chikki (Large) is what I would ",
+      "source": "rules"
+    },
+    {
+      "id": 36,
+      "text": "chicken biryani for two",
+      "ok": true,
+      "checks": [
+        true
+      ],
+      "violations": [],
+      "toolCalls": 5,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latencyMs": 5558,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": true,
+      "orderTotal": 456,
+      "reply": "2 item(s) from Grill Darbar 108: ₹456, about 33 min to TTK Road, Alwarpet, Chennai. Shall I place the order?",
+      "source": "rules"
+    },
+    {
+      "id": 37,
+      "text": "jain food, gluten free",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 8,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 2913,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "1 item(s) from Biryani Express 31: ₹124, about 42 min to 100 Ft Road, Indiranagar, Bengaluru. (I could not find a safe  in Bengaluru, so Rasmalai (Special) is w",
+      "source": "rules"
+    },
+    {
+      "id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 2,
+      "tools": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "latencyMs": 2862,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "Nothing I found fits your diet and allergies, so I did not add anything. Want me to try a different cuisine?",
+      "source": "rules"
+    },
+    {
+      "id": 39,
+      "text": "make it two",
+      "ok": true,
+      "checks": [
+        true
+      ],
+      "violations": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 2861,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "What would you like to eat? Name a dish, a cuisine or a budget?",
+      "source": "rules"
+    },
+    {
+      "id": 40,
+      "text": "egg fried rice please",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 11,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 2903,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "1 item(s) from Dosa Darbar 58: ₹272, about 36 min to Road No. 12, Banjara Hills, Hyderabad. (nothing in it has egg.) Shall I place the order?",
+      "source": "rules"
+    }
+  ]
+}

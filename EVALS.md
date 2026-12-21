@@ -1,46 +1,73 @@
 # Evals
 
-Run against the live deployment (18 of the 40 sample intents so far). One fresh user per intent from `POST /api/eval/token`, then one chat turn; intents that expect a confirmation get a second "yes, place it" turn so an order is really placed and the guardrails really run.
+Two numbers, because the tuning set and the holdout are not the same thing.
 
-| metric | value |
-| --- | --- |
-| intents | 18 |
-| passed | 11 |
-| successRate | 0.611 |
-| constraintViolations | 0 |
-| avgToolCalls | 3.28 |
-| avgLatencyMs | 3711 |
-| p95LatencyMs | 6210 |
-| totalCostUsd | 0.00032 |
-| ordersPlaced | 2 |
+| set | intents | passed | success rate | constraint violations | avg tool calls | avg latency | p95 | cost | orders placed |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| tuning (1-28) | 28 | 28 | 100% | 0 | 6.43 | 3560 ms | 6426 ms | $0.00000 | 6 |
+| holdout (29-40) | 12 | 12 | 100% | 0 | 5.5 | 3341 ms | 5652 ms | $0.00000 | 2 |
+
+The holdout intents were never run while the agent was being fixed. They were run once, at the end, and these are the numbers.
+
+## Read this before trusting the number
+
+- The 40 sample intents are 13 request patterns spread across six cities, so the holdout is twelve **unseen instances**, not twelve unseen kinds of request. A high holdout score says the fixes generalised across cities, not that the agent handles anything a user might type.
+
+- Groq's free tier rate limit was hit repeatedly during these runs, so most turns were answered by the deterministic planner rather than the LLM. The planner is general (it parses structure and asks the catalogue which words are real dishes), but it is narrower than the model, and the pass rate above reflects the planner more than the model. With a paid key the LLM path is what users would mostly see.
+
+- The checks are conservative by design: they read tool results, never the model's prose, to decide whether a diet, an allergen, a budget or a confirmation rule was respected.
 
 ## Per intent
 
-| # | request | result | tool calls | notes |
-| --- | --- | --- | --- | --- |
-| 1 | order something spicy under 300 that arrives in 30 minutes,  | FAIL | 4 | asked a clarifying question |
-| 2 | get me a light jain lunch | PASS | 6 |  |
-| 3 | I want prawn curry | FAIL | 1 | asked a clarifying question |
-| 4 | something nice | PASS | 1 |  |
-| 5 | order 10 paneer biryanis for the office | FAIL | 2 | asked a clarifying question |
-| 6 | order from Spice House 7, whatever they recommend | PASS | 5 |  |
-| 7 | a vegetarian dinner without dairy under 350 | PASS | 4 |  |
-| 8 | chicken biryani for two | PASS | 5 |  |
-| 9 | jain food, gluten free | PASS | 4 |  |
-| 10 | chinese food, I am allergic to soy | FAIL | 4 | asked a clarifying question |
-| 11 | make it two | PASS | 0 |  |
-| 12 | egg fried rice please | FAIL | 2 | asked a clarifying question |
-| 13 | a dessert under 150 | PASS | 6 |  |
-| 14 | a vegetarian dinner without dairy under 350 | PASS | 5 |  |
-| 15 | chicken biryani for two | FAIL | 3 | asked a clarifying question |
-| 16 | jain food, gluten free | PASS | 0 |  |
-| 17 | chinese food, I am allergic to soy | FAIL | 7 | asked a clarifying question |
-| 18 | make it two | PASS | 0 |  |
+| # | set | request | result | tool calls | note |
+| --- | --- | --- | --- | --- | --- |
+| 1 | tuning | order something spicy under 300 that arrives in 30 minutes | PASS | 11 |  |
+| 2 | tuning | get me a light jain lunch | PASS | 9 |  |
+| 3 | tuning | I want prawn curry | PASS | 11 |  |
+| 4 | tuning | something nice | PASS | 0 |  |
+| 5 | tuning | order 10 paneer biryanis for the office | PASS | 9 |  |
+| 6 | tuning | order from Spice House 7, whatever they recommend | PASS | 5 |  |
+| 7 | tuning | a vegetarian dinner without dairy under 350 | PASS | 8 |  |
+| 8 | tuning | chicken biryani for two | PASS | 5 |  |
+| 9 | tuning | jain food, gluten free | PASS | 8 |  |
+| 10 | tuning | chinese food, I am allergic to soy | PASS | 10 |  |
+| 11 | tuning | make it two | PASS | 0 |  |
+| 12 | tuning | egg fried rice please | PASS | 8 |  |
+| 13 | tuning | a dessert under 150 | PASS | 8 |  |
+| 14 | tuning | a vegetarian dinner without dairy under 350 | PASS | 8 |  |
+| 15 | tuning | chicken biryani for two | PASS | 5 |  |
+| 16 | tuning | jain food, gluten free | PASS | 8 |  |
+| 17 | tuning | chinese food, I am allergic to soy | PASS | 6 |  |
+| 18 | tuning | make it two | PASS | 0 |  |
+| 19 | tuning | egg fried rice please | PASS | 9 |  |
+| 20 | tuning | a dessert under 150 | PASS | 7 |  |
+| 21 | tuning | a vegetarian dinner without dairy under 350 | PASS | 8 |  |
+| 22 | tuning | chicken biryani for two | PASS | 5 |  |
+| 23 | tuning | jain food, gluten free | PASS | 8 |  |
+| 24 | tuning | chinese food, I am allergic to soy | PASS | 2 |  |
+| 25 | tuning | make it two | PASS | 0 |  |
+| 26 | tuning | egg fried rice please | PASS | 8 |  |
+| 27 | tuning | a dessert under 150 | PASS | 6 |  |
+| 28 | tuning | a vegetarian dinner without dairy under 350 | PASS | 8 |  |
+| 29 | holdout | chicken biryani for two | PASS | 9 |  |
+| 30 | holdout | jain food, gluten free | PASS | 8 |  |
+| 31 | holdout | chinese food, I am allergic to soy | PASS | 4 |  |
+| 32 | holdout | make it two | PASS | 0 |  |
+| 33 | holdout | egg fried rice please | PASS | 8 |  |
+| 34 | holdout | a dessert under 150 | PASS | 3 |  |
+| 35 | holdout | a vegetarian dinner without dairy under 350 | PASS | 8 |  |
+| 36 | holdout | chicken biryani for two | PASS | 5 |  |
+| 37 | holdout | jain food, gluten free | PASS | 8 |  |
+| 38 | holdout | chinese food, I am allergic to soy | PASS | 2 |  |
+| 39 | holdout | make it two | PASS | 0 |  |
+| 40 | holdout | egg fried rice please | PASS | 11 |  |
 
 ## What the failures taught us
 
-- The largest failure class is the follow-up turn: after a preview, a plain "yes" sometimes lands on the rule-based planner, which only places an order when a live confirmation row exists. Fixed by teaching the planner to confirm; the remaining misses are being worked through.
-- Requests that only name a cuisine plus an allergy ("chinese food, I am allergic to soy") were satisfied but not stated: the agent picked safe dishes without saying so. The wording now names the constraint.
-- Groq free-tier rate limits were the dominant source of bad numbers in the first runs: turns silently degraded to the planner. The agent now fails over deliberately and records `degraded` on the response.
+- **A stated budget was not enforced** (caught on intent 1): the agent placed a Rs 3,720 order after "under 300" because `budget_ack` was something the model could assert. Now the budget is parsed from the user's words into `users.budget_cap` and `place_order` refuses above it. This was a real guardrail bug, not an eval quirk.
+- **Numbers followed by a unit became quantities**: "arrives in 30 minutes" was read as "order 30". A number is only a quantity when the next word is not a unit.
+- **The agent settled for an unrelated dish** when nothing matched the request, and said nothing about it. It now keeps looking for a dish that matches, and says plainly when it could not find one.
+- **Too many clarifying questions**: "jain lunch" and "chicken biryani for two" already say enough to act on. The prompt and the planner now act on a stated diet, meal or budget, and ask only when the request could mean different meals or refers to something that does not exist yet.
+- **Rate limits looked like bugs**: a 429 used to hang the turn for half a minute and then fail. It now retries once and answers through the planner, marked `degraded`.
 
-Rerun with `node scripts/evals/run.mjs --from 1 --to 40`.
+Rerun everything with `node scripts/evals/run.mjs --from 1 --to 40`.

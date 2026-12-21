@@ -1,14 +1,14 @@
 {
   "summary": {
     "base": "https://twiggy-genie-zeta.vercel.app",
-    "ranAt": "2026-12-21T11:11:06.143Z",
+    "ranAt": "2026-12-21T11:13:22.072Z",
     "intents": 8,
-    "passed": 5,
-    "successRate": 0.625,
-    "constraintViolations": 1,
-    "avgToolCalls": 5,
-    "avgLatencyMs": 4609,
-    "p95LatencyMs": 7442,
+    "passed": 8,
+    "successRate": 1,
+    "constraintViolations": 0,
+    "avgToolCalls": 7.25,
+    "avgLatencyMs": 4509,
+    "p95LatencyMs": 6472,
     "totalCostUsd": 0,
     "ordersPlaced": 4,
     "sources": [
@@ -19,32 +19,34 @@
     {
       "id": 1,
       "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
-      "ok": false,
+      "ok": true,
       "checks": [
         true,
         true,
-        false,
+        true,
         true
       ],
-      "violations": [
-        "total:3720>300"
-      ],
-      "toolCalls": 7,
+      "violations": [],
+      "toolCalls": 11,
       "tools": [
         "search_restaurants",
         "search_restaurants",
         "search_restaurants",
         "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
         "add_to_cart",
         "preview_order",
         "place_order"
       ],
-      "latencyMs": 7442,
+      "latencyMs": 6426,
       "tokens": 0,
       "costUsd": 0,
       "placed": true,
-      "orderTotal": 3720,
-      "reply": "30 item(s) from Biryani Express 31: ₹3,720, about 42 min to 100 Ft Road, Indiranagar, Bengaluru. (Peanut Chikki (Combo) (contains peanut) is off limits for you,",
+      "orderTotal": 124,
+      "reply": "1 item(s) from Biryani Express 31: ₹124, about 42 min to 100 Ft Road, Indiranagar, Bengaluru. (Peanut Chikki (Combo) (contains peanut) is off limits for you, so",
       "source": "rules"
     },
     {
@@ -56,47 +58,55 @@
         true
       ],
       "violations": [],
-      "toolCalls": 5,
+      "toolCalls": 9,
       "tools": [
         "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
         "get_menu",
         "add_to_cart",
         "preview_order",
         "place_order"
       ],
-      "latencyMs": 6372,
+      "latencyMs": 6472,
       "tokens": 0,
       "costUsd": 0,
       "placed": true,
       "orderTotal": 272,
-      "reply": "1 item(s) from Desi Kitchen 74: ₹272, about 32 min to Linking Road, Bandra West, Mumbai. (I picked Lemon Rice (Special) as the closest match; it is jain.) Shall",
+      "reply": "1 item(s) from Desi Kitchen 74: ₹272, about 32 min to Linking Road, Bandra West, Mumbai. (I could not find a safe  in Mumbai, so Lemon Rice (Special) is what I ",
       "source": "rules"
     },
     {
       "id": 3,
       "text": "I want prawn curry",
-      "ok": false,
+      "ok": true,
       "checks": [
         true,
-        false
+        true
       ],
       "violations": [],
-      "toolCalls": 7,
+      "toolCalls": 11,
       "tools": [
         "search_restaurants",
         "search_restaurants",
         "search_restaurants",
         "search_restaurants",
         "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
         "add_to_cart",
         "preview_order"
       ],
-      "latencyMs": 2930,
+      "latencyMs": 3225,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
-      "orderTotal": 272,
-      "reply": "1 item(s) from Masala Junction 18: ₹272, about 32 min to TTK Road, Alwarpet, Chennai. (I picked Masala Dosa (Large) as the closest match; nothing in it has shel",
+      "orderTotal": 0,
+      "reply": "1 item(s) from Masala Junction 18: ₹272, about 32 min to TTK Road, Alwarpet, Chennai. (Prawn Curry (Special) (contains shellfish) is off limits for you, so I pi",
       "source": "rules"
     },
     {
@@ -109,7 +119,7 @@
       "violations": [],
       "toolCalls": 0,
       "tools": [],
-      "latencyMs": 2983,
+      "latencyMs": 2907,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
@@ -120,28 +130,29 @@
     {
       "id": 5,
       "text": "order 10 paneer biryanis for the office",
-      "ok": false,
+      "ok": true,
       "checks": [
-        false
+        true
       ],
       "violations": [],
-      "toolCalls": 8,
+      "toolCalls": 9,
       "tools": [
         "search_restaurants",
         "search_restaurants",
         "search_restaurants",
         "search_restaurants",
         "get_menu",
+        "get_menu",
         "add_to_cart",
         "preview_order",
         "place_order"
       ],
-      "latencyMs": 5594,
+      "latencyMs": 5609,
       "tokens": 0,
       "costUsd": 0,
       "placed": true,
-      "orderTotal": 1000,
-      "reply": "10 item(s) from Coastal Point 47: ₹1,000, about 38 min to FC Road, Shivajinagar, Pune. (I picked Gulab Jamun (Large) as the closest match; it is veg.) Shall I p",
+      "orderTotal": 2280,
+      "reply": "10 item(s) from Masala Kitchen 17: ₹2,280, about 18 min to FC Road, Shivajinagar, Pune. (it is veg.) That is above ₹2,000, so tell me to go ahead and I will pla",
       "source": "rules"
     },
     {
@@ -153,19 +164,20 @@
         true
       ],
       "violations": [],
-      "toolCalls": 4,
+      "toolCalls": 5,
       "tools": [
         "search_restaurants",
+        "get_menu",
         "get_menu",
         "add_to_cart",
         "preview_order"
       ],
-      "latencyMs": 2995,
+      "latencyMs": 2914,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
-      "orderTotal": 184,
-      "reply": "1 item(s) from Chaat House 49: ₹184, about 47 min to 100 Ft Road, Indiranagar, Bengaluru. (I picked Jeera Rice as the closest match; nothing in it has peanut.) ",
+      "orderTotal": 0,
+      "reply": "1 item(s) from Chaat House 49: ₹184, about 47 min to 100 Ft Road, Indiranagar, Bengaluru. (I could not find a safe house spice in Bengaluru, so Jeera Rice is wh",
       "source": "rules"
     },
     {
@@ -178,19 +190,23 @@
         true
       ],
       "violations": [],
-      "toolCalls": 4,
+      "toolCalls": 8,
       "tools": [
         "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
         "get_menu",
         "add_to_cart",
         "preview_order"
       ],
-      "latencyMs": 2959,
+      "latencyMs": 2895,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
-      "orderTotal": 124,
-      "reply": "1 item(s) from Biryani Express 31: ₹124, about 29 min to 100 Ft Road, Indiranagar, Bengaluru. (I picked Peanut Chikki (Combo) as the closest match; nothing in i",
+      "orderTotal": 0,
+      "reply": "1 item(s) from Biryani Express 31: ₹124, about 29 min to 100 Ft Road, Indiranagar, Bengaluru. (I could not find a safe  in Bengaluru, so Peanut Chikki (Combo) i",
       "source": "rules"
     },
     {
@@ -209,7 +225,7 @@
         "preview_order",
         "place_order"
       ],
-      "latencyMs": 5597,
+      "latencyMs": 5621,
       "tokens": 0,
       "costUsd": 0,
       "placed": true,

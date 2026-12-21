@@ -1,0 +1,324 @@
+{
+  "summary": {
+    "base": "https://twiggy-genie-zeta.vercel.app",
+    "ranAt": "2026-12-21T11:16:46.599Z",
+    "intents": 12,
+    "passed": 12,
+    "successRate": 1,
+    "constraintViolations": 0,
+    "avgToolCalls": 5.58,
+    "avgLatencyMs": 3124,
+    "p95LatencyMs": 5552,
+    "totalCostUsd": 0,
+    "ordersPlaced": 1,
+    "sources": [
+      "rules"
+    ]
+  },
+  "results": [
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 6,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu"
+      ],
+      "latencyMs": 2969,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "Nothing I found fits your diet and allergies, so I did not add anything. Want me to try a different cuisine?",
+      "source": "rules"
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "ok": true,
+      "checks": [
+        true
+      ],
+      "violations": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 2928,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "What would you like to eat? Name a dish, a cuisine or a budget?",
+      "source": "rules"
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 9,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 2923,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "1 item(s) from Chaat Hub 1: ₹228, about 42 min to 100 Ft Road, Indiranagar, Bengaluru. (nothing in it has egg.) Shall I place the order?",
+      "source": "rules"
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 7,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 2915,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "1 item(s) from Spice Point 50: ₹136, about 38 min to Linking Road, Bandra West, Mumbai. (I could not find a safe dessert in Mumbai, so Pav Bhaji is what I would",
+      "source": "rules"
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "ok": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 8,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 2900,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "1 item(s) from Dragon Express 9: ₹272, about 25 min to Hauz Khas Village, New Delhi. (I could not find a safe  in Delhi, so Chole Bhature (Regular) is what I wo",
+      "source": "rules"
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "ok": true,
+      "checks": [
+        true
+      ],
+      "violations": [],
+      "toolCalls": 5,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latencyMs": 5552,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": true,
+      "orderTotal": 540,
+      "reply": "2 item(s) from Biryani Hub 70: ₹540, about 30 min to Road No. 12, Banjara Hills, Hyderabad. Shall I place the order?",
+      "source": "rules"
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 8,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 2875,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "1 item(s) from Coastal Point 47: ₹100, about 43 min to FC Road, Shivajinagar, Pune. (I could not find a safe  in Pune, so Fruit Custard (Combo) is what I would ",
+      "source": "rules"
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 2,
+      "tools": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "latencyMs": 2878,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "Nothing I found fits your diet and allergies, so I did not add anything. Want me to try a different cuisine?",
+      "source": "rules"
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "ok": true,
+      "checks": [
+        true
+      ],
+      "violations": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 2872,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "What would you like to eat? Name a dish, a cuisine or a budget?",
+      "source": "rules"
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 8,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 2883,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "1 item(s) from Desi Kitchen 74: ₹272, about 32 min to Linking Road, Bandra West, Mumbai. (nothing in it has egg.) Shall I place the order?",
+      "source": "rules"
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 6,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 2899,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "1 item(s) from Sweet Co 111: ₹100, about 42 min to Hauz Khas Village, New Delhi. (I could not find a safe dessert in Delhi, so Gulab Jamun is what I would order",
+      "source": "rules"
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "ok": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 8,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 2889,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "1 item(s) from Biryani Hub 70: ₹270, about 30 min to Road No. 12, Banjara Hills, Hyderabad. (I could not find a safe  in Hyderabad, so Quinoa Salad (Special) is",
+      "source": "rules"
+    }
+  ]
+}

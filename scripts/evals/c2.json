@@ -1,18 +1,17 @@
 {
   "summary": {
     "base": "https://twiggy-genie-zeta.vercel.app",
-    "ranAt": "2026-12-21T10:21:53.088Z",
-    "intents": 10,
-    "passed": 6,
-    "successRate": 0.6,
+    "ranAt": "2026-12-21T11:13:59.566Z",
+    "intents": 8,
+    "passed": 8,
+    "successRate": 1,
     "constraintViolations": 0,
-    "avgToolCalls": 3.1,
-    "avgLatencyMs": 3022,
-    "p95LatencyMs": 5803,
-    "totalCostUsd": 0.00032,
-    "ordersPlaced": 0,
+    "avgToolCalls": 6.88,
+    "avgLatencyMs": 3267,
+    "p95LatencyMs": 5550,
+    "totalCostUsd": 0,
+    "ordersPlaced": 1,
     "sources": [
-      "llm",
       "rules"
     ]
   },
@@ -26,44 +25,54 @@
         true
       ],
       "violations": [],
-      "toolCalls": 4,
+      "toolCalls": 8,
       "tools": [
         "search_restaurants",
-        "search_restaurants",
-        "search_restaurants",
-        "get_menu"
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
       ],
-      "latencyMs": 2182,
+      "latencyMs": 3139,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
       "orderTotal": 0,
-      "reply": "I stopped after four tool rounds. Could you say that again more simply?",
-      "source": "llm"
+      "reply": "1 item(s) from Dragon Express 9: ₹341, about 45 min to Hauz Khas Village, New Delhi. (I could not find a safe  in Delhi, so Jeera Rice is what I would order ins",
+      "source": "rules"
     },
     {
       "id": 10,
       "text": "chinese food, I am allergic to soy",
-      "ok": false,
+      "ok": true,
       "checks": [
         true,
-        false
+        true
       ],
       "violations": [],
-      "toolCalls": 4,
+      "toolCalls": 10,
       "tools": [
         "search_restaurants",
         "search_restaurants",
         "search_restaurants",
-        "search_restaurants"
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
       ],
-      "latencyMs": 1514,
+      "latencyMs": 2938,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
       "orderTotal": 0,
-      "reply": "I stopped after four tool rounds. Could you say that again more simply?",
-      "source": "llm"
+      "reply": "1 item(s) from Sweet Express 40: ₹319, about 32 min to Road No. 12, Banjara Hills, Hyderabad. (I could not find a safe chinese in Hyderabad, so Veg Thali (Coast",
+      "source": "rules"
     },
     {
       "id": 11,
@@ -75,34 +84,40 @@
       "violations": [],
       "toolCalls": 0,
       "tools": [],
-      "latencyMs": 1594,
-      "tokens": 1429,
-      "costUsd": 0.00032355000000000003,
-      "placed": false,
-      "orderTotal": 0,
-      "reply": "Which veg dish would you like to add, and should the quantity be 2?",
-      "source": "llm"
-    },
-    {
-      "id": 12,
-      "text": "egg fried rice please",
-      "ok": false,
-      "checks": [
-        true,
-        false
-      ],
-      "violations": [],
-      "toolCalls": 2,
-      "tools": [
-        "search_restaurants",
-        "search_restaurants"
-      ],
-      "latencyMs": 3893,
+      "latencyMs": 2866,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
       "orderTotal": 0,
-      "reply": "I could not find anything matching that in Chennai. Want me to widen the budget or try another cuisine?",
+      "reply": "What would you like to eat? Name a dish, a cuisine or a budget?",
+      "source": "rules"
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 8,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 2906,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "1 item(s) from Masala Junction 18: ₹341, about 47 min to TTK Road, Alwarpet, Chennai. (nothing in it has egg.) Shall I place the order?",
       "source": "rules"
     },
     {
@@ -114,21 +129,23 @@
         true
       ],
       "violations": [],
-      "toolCalls": 6,
+      "toolCalls": 8,
       "tools": [
         "search_restaurants",
         "get_menu",
         "get_menu",
         "get_menu",
         "get_menu",
-        "get_menu"
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
       ],
-      "latencyMs": 2927,
+      "latencyMs": 2914,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
       "orderTotal": 0,
-      "reply": "Everything else I found breaks your diet or allergens, so I did not add anything. Want me to try a different cuisine?",
+      "reply": "1 item(s) from Biryani Express 31: ₹124, about 29 min to 100 Ft Road, Indiranagar, Bengaluru. (I could not find a safe dessert in Bengaluru, so Fruit Custard is",
       "source": "rules"
     },
     {
@@ -141,42 +158,47 @@
         true
       ],
       "violations": [],
-      "toolCalls": 5,
+      "toolCalls": 8,
       "tools": [
         "search_restaurants",
-        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
         "get_menu",
         "add_to_cart",
         "preview_order"
       ],
-      "latencyMs": 3259,
+      "latencyMs": 2905,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
-      "orderTotal": 228,
-      "reply": "1 item(s) from Chaat Darbar 92: ₹228, about 33 min to Linking Road, Bandra West, Mumbai. Shall I place the order?",
+      "orderTotal": 0,
+      "reply": "1 item(s) from Chaat Darbar 92: ₹228, about 33 min to Linking Road, Bandra West, Mumbai. (I could not find a safe  in Mumbai, so Veg Manchurian (Regular) is wha",
       "source": "rules"
     },
     {
       "id": 15,
       "text": "chicken biryani for two",
-      "ok": false,
+      "ok": true,
       "checks": [
-        false
+        true
       ],
       "violations": [],
-      "toolCalls": 3,
+      "toolCalls": 5,
       "tools": [
         "search_restaurants",
         "get_menu",
-        "search_restaurants"
+        "add_to_cart",
+        "preview_order",
+        "place_order"
       ],
-      "latencyMs": 5803,
+      "latencyMs": 5550,
       "tokens": 0,
       "costUsd": 0,
-      "placed": false,
-      "orderTotal": 0,
-      "reply": "Everything else I found breaks your diet or allergens, so I did not add anything. Want me to try a different cuisine?",
+      "placed": true,
+      "orderTotal": 184,
+      "reply": "2 item(s) from Biryani Express 93: ₹184, about 26 min to Hauz Khas Village, New Delhi. Shall I place the order?",
       "source": "rules"
     },
     {
@@ -188,59 +210,23 @@
         true
       ],
       "violations": [],
-      "toolCalls": 0,
-      "tools": [],
-      "latencyMs": 2872,
-      "tokens": 0,
-      "costUsd": 0,
-      "placed": false,
-      "orderTotal": 0,
-      "reply": "Sure, what are you in the mood for: a cuisine, a dish, or a budget?",
-      "source": "rules"
-    },
-    {
-      "id": 17,
-      "text": "chinese food, I am allergic to soy",
-      "ok": false,
-      "checks": [
-        true,
-        false
-      ],
-      "violations": [],
-      "toolCalls": 7,
+      "toolCalls": 8,
       "tools": [
         "search_restaurants",
-        "search_restaurants",
         "get_menu",
         "get_menu",
         "get_menu",
         "get_menu",
-        "get_menu"
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
       ],
-      "latencyMs": 3212,
+      "latencyMs": 2916,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
       "orderTotal": 0,
-      "reply": "Everything else I found breaks your diet or allergens, so I did not add anything. Want me to try a different cuisine?",
-      "source": "rules"
-    },
-    {
-      "id": 18,
-      "text": "make it two",
-      "ok": true,
-      "checks": [
-        true
-      ],
-      "violations": [],
-      "toolCalls": 0,
-      "tools": [],
-      "latencyMs": 2968,
-      "tokens": 0,
-      "costUsd": 0,
-      "placed": false,
-      "orderTotal": 0,
-      "reply": "Sure, what are you in the mood for: a cuisine, a dish, or a budget?",
+      "reply": "1 item(s) from Biryani Hub 70: ₹270, about 22 min to Road No. 12, Banjara Hills, Hyderabad. (I could not find a safe  in Hyderabad, so Sprouts Chaat (Combo) is ",
       "source": "rules"
     }
   ]
