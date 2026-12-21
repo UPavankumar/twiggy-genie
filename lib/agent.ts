@@ -82,11 +82,12 @@ export async function currentState(user: SessionUser): Promise<string> {
 }
 
 async function callGroq(messages: Msg[], tools: unknown, onToken?: (t: string) => void) {
+  // One short retry, then hand the turn to the deterministic planner. Waiting out a
+  // minute-long token window would make every reply feel broken; answering with the
+  // rule-based planner keeps the app usable and costs only prose quality.
   const plan = [
     { model: MODEL, wait: 2500 },
-    { model: MODEL, wait: 6000 },
-    ...(FALLBACK_MODEL ? [{ model: FALLBACK_MODEL, wait: 0 }, { model: FALLBACK_MODEL, wait: 3000 }] : []),
-    { model: MODEL, wait: 12000 },
+    ...(FALLBACK_MODEL ? [{ model: FALLBACK_MODEL, wait: 0 }] : []),
   ];
   let lastError: unknown;
   for (const step of plan) {

@@ -56,3 +56,6 @@ Keep this current as the build goes; it is the script for the 20 minute walkthro
 - **A model error must not end the turn.** `/api/chat` used to return 500 the moment the LLM errored,
   which threw away a perfectly good deterministic answer. Now an error is recorded as `degraded` and
   the turn continues into the rule-based planner, so a rate limit costs prose quality, not the order.
+- **Rate limits should cost a sentence, not 40 seconds.** Retrying a 429 four times made a limited turn
+  hang for half a minute. Now it retries once briefly and then answers through the rule-based planner,
+  which is why a reply sometimes reads plainer than usual: the deterministic path took over.

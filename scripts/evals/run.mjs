@@ -125,7 +125,7 @@ async function runIntent(intent) {
 
 const results = [];
 for (const intent of intents) {
-  await new Promise((r) => setTimeout(r, 8000)); // stay under the LLM rate limit
+  await new Promise((r) => setTimeout(r, 1200)); // stay under the LLM rate limit
   process.stdout.write(`#${intent.id} ${intent.text.slice(0, 48)}... `);
   try {
     const r = await runIntent(intent);
