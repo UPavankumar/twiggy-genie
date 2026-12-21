@@ -41,7 +41,7 @@ export async function searchRestaurants(args: Record<string, unknown>, ctx: Tool
   const openNow = args.open_now === undefined ? true : Boolean(args.open_now);
   const rows = await q<Restaurant & { prep: number | null; cheapest: number | null }>(
     `select ${RESTAURANT_COLS},
-            (select max(d.prep_minutes) from dishes d where d.restaurant_id = r.id) as prep,
+            (select min(d.prep_minutes) from dishes d where d.restaurant_id = r.id) as prep,
             (select min(d.price) from dishes d where d.restaurant_id = r.id) as cheapest
        from restaurants r
       where r.city ilike $1

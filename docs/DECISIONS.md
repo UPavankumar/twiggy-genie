@@ -37,3 +37,8 @@ Keep this current as the build goes; it is the script for the 20 minute walkthro
   output because that version carries CVE-2025-66478 ("Vulnerable version of Next.js detected"). We
   moved to Next 16.5.3 and React 19.2. Recorded here because it is a good walkthrough story: the
   platform, not the code, stopped the first deploy.
+- **ETA model needed a reality check.** First version assumed 18 km/h and used each restaurant's
+  *slowest* dish for its advertised ETA, so almost everything quoted 55-60 minutes and an "arrives in
+  30 minutes" request had no answer. Now the listing advertises the fastest dish's prep time at 24 km/h
+  door to door (floored at 5 minutes), while the cart uses the slowest dish in it, which is the honest
+  number for what the user actually ordered.
