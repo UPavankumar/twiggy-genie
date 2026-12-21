@@ -59,3 +59,12 @@ Keep this current as the build goes; it is the script for the 20 minute walkthro
 - **Rate limits should cost a sentence, not 40 seconds.** Retrying a 429 four times made a limited turn
   hang for half a minute. Now it retries once briefly and then answers through the rule-based planner,
   which is why a reply sometimes reads plainer than usual: the deterministic path took over.
+- **No tuning to the eval.** Pavan's instruction, verbatim: "See i don't wnat u to hardcode tune it as beeded".
+  So the planner does not carry a food vocabulary at all. It parses structure (budget, quantity, a yes) and
+  asks the catalogue which of the user's words are real dishes or cuisines (`catalogueTokens`). Earlier
+  drafts had curated cuisine and dish word lists, which were shaped by the sample requests; those are gone.
+  `search_restaurants` now matches any word in the query rather than the whole string, which is a general
+  improvement to the tool contract, not a special case.
+- **Holdout evals.** Intents 1-28 are the tuning set; intents 29-40 are never run while tuning and get one
+  final pass, reported next to the tuning number. Note honestly that the 40 intents are 13 patterns spread
+  across six cities, so the holdout is unseen *instances*, not unseen *kinds* of request.

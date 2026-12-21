@@ -46,7 +46,9 @@ export async function searchRestaurants(args: Record<string, unknown>, ctx: Tool
        from restaurants r
       where r.city ilike $1
         and ($2::text is null or r.cuisine ilike '%' || $2 || '%' or r.name ilike '%' || $2 || '%')
-        and ($3::text is null or r.name ilike '%' || $3 || '%' or r.cuisine ilike '%' || $3 || '%')
+        and ($3::text is null or exists (
+              select 1 from unnest(string_to_array(lower($3), ' ')) w
+               where w <> '' and (r.name ilike '%' || w || '%' or r.cuisine ilike '%' || w || '%')))
         and ($4::boolean is not true or r.is_open)
         and ($5::float8 is null or r.rating >= $5)
         and ($6::int is null or exists (select 1 from dishes d where d.restaurant_id = r.id and d.price <= $6))
