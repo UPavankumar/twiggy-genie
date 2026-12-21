@@ -1,0 +1,31 @@
+{
+  "partial": true,
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "ok": true,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 3,
+      "tools": [
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latencyMs": 39070,
+      "tokens": 8568,
+      "costUsd": 0.0017568,
+      "placed": true,
+      "orderTotal": 272,
+      "reply": "1 item(s) from Tadka Cafe 73: ₹272, about 27 min to 100 Ft Road, Indiranagar, Bengaluru.  \nIs this okay to place?",
+      "source": "llm",
+      "attempts": 2
+    }
+  ]
+}

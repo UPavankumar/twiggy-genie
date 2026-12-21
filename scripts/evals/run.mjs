@@ -151,6 +151,8 @@ for (const intent of intents) {
     results.push({ id: intent.id, text: intent.text, ok: false, error: String(err).slice(0, 200), toolCalls: 0, latencyMs: 0 });
     console.log('ERROR', String(err).slice(0, 80));
   }
+  // Write after every intent: a chunk that overruns a shell timeout keeps its work.
+  writeFileSync(join(here, OUT), JSON.stringify({ partial: true, results }, null, 2));
 }
 
 const okCount = results.filter((r) => r.ok).length;

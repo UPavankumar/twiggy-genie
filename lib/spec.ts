@@ -113,7 +113,13 @@ export function inputShape(spec: ToolSpec): Record<string, z.ZodTypeAny> {
   return shape;
 }
 
-/** JSON schema for an OpenAI-compatible tool-calling model. */
+/**
+ * JSON schema for an OpenAI-compatible tool-calling model. The descriptions are
+ * cut to the first sentence and the parameter notes to ~70 characters: the model
+ * already has the tool names and typed fields, and every token here is paid for
+ * on every round of every turn (Groq's free tier is 8k tokens per minute).
+ * MCP clients still get the full descriptions from TOOL_SPECS.
+ */
 export function openAiTools() {
   return TOOL_SPECS.map((spec) => {
     const properties: Record<string, unknown> = {};
@@ -121,7 +127,7 @@ export function openAiTools() {
     for (const [key, p] of Object.entries(spec.params)) {
       properties[key] = {
         type: p.type === 'string_array' ? 'array' : p.type,
-        description: p.desc,
+        description: p.desc.length > 70 ? `${p.desc.slice(0, 67)}...` : p.desc,
         ...(p.type === 'string_array' ? { items: { type: 'string' } } : {}),
       };
       if (!p.optional) required.push(key);
@@ -130,7 +136,7 @@ export function openAiTools() {
       type: 'function' as const,
       function: {
         name: spec.name,
-        description: spec.desc,
+        description: spec.desc.split(/(?<=\.)\s/)[0],
         parameters: { type: 'object', properties, required, additionalProperties: false },
       },
     };
