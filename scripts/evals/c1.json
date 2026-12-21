@@ -1,16 +1,16 @@
 {
   "summary": {
     "base": "https://twiggy-genie-zeta.vercel.app",
-    "ranAt": "2026-12-21T10:17:51.730Z",
+    "ranAt": "2026-12-21T10:20:01.730Z",
     "intents": 8,
-    "passed": 3,
-    "successRate": 0.375,
+    "passed": 5,
+    "successRate": 0.625,
     "constraintViolations": 0,
-    "avgToolCalls": 3.25,
-    "avgLatencyMs": 4474,
-    "p95LatencyMs": 7088,
-    "totalCostUsd": 0.00028,
-    "ordersPlaced": 0,
+    "avgToolCalls": 3.5,
+    "avgLatencyMs": 4572,
+    "p95LatencyMs": 6263,
+    "totalCostUsd": 0,
+    "ordersPlaced": 2,
     "sources": [
       "llm",
       "rules"
@@ -28,42 +28,43 @@
         false
       ],
       "violations": [],
-      "toolCalls": 5,
+      "toolCalls": 4,
       "tools": [
         "search_restaurants",
+        "search_restaurants",
         "get_menu",
-        "get_menu",
-        "add_to_cart",
         "search_restaurants"
       ],
-      "latencyMs": 7088,
+      "latencyMs": 6210,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
-      "orderTotal": 228,
+      "orderTotal": 0,
       "reply": "I stopped after four tool rounds. Could you say that again more simply?",
       "source": "llm"
     },
     {
       "id": 2,
       "text": "get me a light jain lunch",
-      "ok": false,
+      "ok": true,
       "checks": [
         true,
-        false
+        true
       ],
       "violations": [],
-      "toolCalls": 4,
+      "toolCalls": 6,
       "tools": [
+        "search_restaurants",
         "search_restaurants",
         "get_menu",
         "add_to_cart",
-        "preview_order"
+        "preview_order",
+        "place_order"
       ],
-      "latencyMs": 6531,
+      "latencyMs": 6263,
       "tokens": 0,
       "costUsd": 0,
-      "placed": false,
+      "placed": true,
       "orderTotal": 272,
       "reply": "1 item(s) from Desi Kitchen 74: ₹272, about 32 min to Linking Road, Bandra West, Mumbai. Shall I place the order?",
       "source": "rules"
@@ -77,12 +78,11 @@
         false
       ],
       "violations": [],
-      "toolCalls": 2,
+      "toolCalls": 1,
       "tools": [
-        "search_restaurants",
         "search_restaurants"
       ],
-      "latencyMs": 3225,
+      "latencyMs": 3005,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
@@ -98,15 +98,17 @@
         true
       ],
       "violations": [],
-      "toolCalls": 0,
-      "tools": [],
-      "latencyMs": 707,
-      "tokens": 1373,
-      "costUsd": 0.00028155,
+      "toolCalls": 1,
+      "tools": [
+        "search_restaurants"
+      ],
+      "latencyMs": 3153,
+      "tokens": 0,
+      "costUsd": 0,
       "placed": false,
       "orderTotal": 0,
-      "reply": "Do you have a cuisine preference—North Indian, South Indian, Chinese, or something else?",
-      "source": "llm"
+      "reply": "Sure, what are you in the mood for: a cuisine, a dish, or a budget?",
+      "source": "rules"
     },
     {
       "id": 5,
@@ -116,11 +118,12 @@
         false
       ],
       "violations": [],
-      "toolCalls": 1,
+      "toolCalls": 2,
       "tools": [
+        "search_restaurants",
         "search_restaurants"
       ],
-      "latencyMs": 5503,
+      "latencyMs": 5885,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
@@ -137,14 +140,15 @@
         true
       ],
       "violations": [],
-      "toolCalls": 4,
+      "toolCalls": 5,
       "tools": [
+        "search_restaurants",
         "search_restaurants",
         "get_menu",
         "add_to_cart",
         "preview_order"
       ],
-      "latencyMs": 2903,
+      "latencyMs": 3217,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
@@ -162,15 +166,14 @@
         true
       ],
       "violations": [],
-      "toolCalls": 5,
+      "toolCalls": 4,
       "tools": [
-        "search_restaurants",
         "search_restaurants",
         "get_menu",
         "add_to_cart",
         "preview_order"
       ],
-      "latencyMs": 3148,
+      "latencyMs": 2935,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
@@ -181,23 +184,23 @@
     {
       "id": 8,
       "text": "chicken biryani for two",
-      "ok": false,
+      "ok": true,
       "checks": [
-        false
+        true
       ],
       "violations": [],
       "toolCalls": 5,
       "tools": [
         "search_restaurants",
-        "search_restaurants",
         "get_menu",
         "add_to_cart",
-        "preview_order"
+        "preview_order",
+        "place_order"
       ],
-      "latencyMs": 6686,
+      "latencyMs": 5905,
       "tokens": 0,
       "costUsd": 0,
-      "placed": false,
+      "placed": true,
       "orderTotal": 368,
       "reply": "2 item(s) from Masala Cafe 68: ₹368, about 35 min to Linking Road, Bandra West, Mumbai. Shall I place the order?",
       "source": "rules"

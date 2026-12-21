@@ -295,7 +295,7 @@ async function* ruleBased(
 
   const meal = MEAL_WORDS.find((w) => text.includes(w));
   const light = LIGHT_WORDS.some((w) => text.includes(w));
-  const vague = !cuisine && !dishWord && !meal && !/restaurant|order from|anything|whatever|recommend/.test(text);
+  const vague = !cuisine && !dishWord && !meal && !maxPrice && !spice && !/restaurant|order from|anything|whatever|recommend/.test(text);
   if (vague) {
     yield { type: 'done', message: 'Sure, what are you in the mood for: a cuisine, a dish, or a budget?', tool_calls: trace, usage: { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0, cost_usd: 0 }, latency_ms: Date.now() - started, source: 'rules' };
     return;
@@ -334,7 +334,7 @@ async function* ruleBased(
   const alt = blocked.length
     ? ` (${blocked[0]} is off limits for you, so I picked ${picked.name} instead.)`
     : dishWord && !picked.name.toLowerCase().includes(dishWord)
-      ? ` (I could not find a ${dishWord} that fits your diet and allergies, so ${picked.name} is the closest safe option.)`
+      ? ` (I could not find a ${dishWord} that is safe for your diet and allergies, so I picked ${picked.name} instead.)`
       : '';
   const msg = preview.needs_budget_ack
     ? `${preview.summary}${alt} That is above ${money(2000)}: confirm the amount and I will place it.`
