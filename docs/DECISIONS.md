@@ -32,3 +32,8 @@ Keep this current as the build goes; it is the script for the 20 minute walkthro
   `git config` works, so pushes go out with a credential helper that reads a token file.
 - `next build` dies with `SIGBUS` in this sandbox (static worker, ~2 GB RAM). The Vercel build is the
   source of truth; local verification uses `tsc --noEmit` and `next dev`.
+
+- **Next.js 15.1.6 was blocked by Vercel at deploy time**: the build finished, then Vercel refused the
+  output because that version carries CVE-2025-66478 ("Vulnerable version of Next.js detected"). We
+  moved to Next 16.5.3 and React 19.2. Recorded here because it is a good walkthrough story: the
+  platform, not the code, stopped the first deploy.
