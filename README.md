@@ -104,6 +104,20 @@ returns both text content and `structuredContent`. A request without a valid tok
 | Live order tracking over SSE | done | `app/api/orders/[id]/stream` |
 | Voice ordering, Hinglish, group orders, time-of-day suggestions | not built | bonus, deliberately skipped to keep the core solid |
 
+## Verify the live MCP server
+
+```bash
+TOKEN=$(curl -s -X POST https://twiggy-genie-zeta.vercel.app/api/eval/token \
+  -H 'content-type: application/json' \
+  -d '{"profile":{"diet":"veg","allergens":["peanut"],"city":"Bengaluru"}}' | jq -r .token)
+node scripts/verify-mcp.mjs "$TOKEN"
+```
+
+Nine checks, all through the eight tools a real client sees: an allergen dish is refused, a meat dish
+is refused for a vegetarian, `place_order` without a confirmation is refused, a preview issues a
+confirmation id, the order is placed, `track_order` returns a stage, the confirmation cannot be reused,
+a closed restaurant refuses the order, and the injected restaurant copy never reaches the output.
+
 ## Tests
 
 ```bash
