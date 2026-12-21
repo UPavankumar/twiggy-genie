@@ -1,0 +1,57 @@
+import { runAgent } from '@/lib/agent';
+import { json, withUser } from '@/lib/http';
+
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+export const maxDuration = 60;
+
+/**
+ * Genie chat. Streams newline-delimited JSON events (content-type:
+ * application/x-ndjson) so the browser can render tool calls as they happen.
+ * Send {"stream": false} to get one JSON object back instead — the eval script
+ * and curl use that.
+ */
+export async function POST(req: Request) {
+  const auth = await withUser(req);
+  if ('response' in auth) return auth.response;
+  const body = (await req.json().catch(() => ({}))) as {
+    message?: string;
+    history?: { role: 'user' | 'assistant'; content: string }[];
+    stream?: boolean;
+  };
+  const message = String(body.message ?? '').trim();
+  if (!message) return json({ ok: false, error: { code: 'empty_message', message: 'Say what you want to eat.' } }, 400);
+
+  if (body.stream === false) {
+    const events: unknown[] = [];
+    let done: Record<string, unknown> | null = null;
+    for await (const event of runAgent(auth.user, message, body.history ?? [])) {
+      events.push(event);
+      if (event.type === 'done') done = event as unknown as Record<string, unknown>;
+      if (event.type === 'error') return json({ ok: false, error: { code: 'agent_error', message: event.message }, events }, 500);
+    }
+    return json({ ok: true, ...(done ?? {}), events });
+  }
+
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream({
+    async start(controller) {
+      try {
+        for await (const event of runAgent(auth.user, message, body.history ?? [])) {
+          controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`));
+        }
+      } catch (err) {
+        controller.enqueue(encoder.encode(`${JSON.stringify({ type: 'error', message: err instanceof Error ? err.message : 'failed' })}\n`));
+      } finally {
+        controller.close();
+      }
+    },
+  });
+  return new Response(stream, {
+    headers: {
+      'content-type': 'application/x-ndjson; charset=utf-8',
+      'cache-control': 'no-cache, no-transform',
+      'access-control-allow-origin': '*',
+    },
+  });
+}
