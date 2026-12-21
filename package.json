@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start -p 3000",
     "seed": "node scripts/seed.mjs",
-    "eval": "node scripts/evals/run.mjs"
+    "eval": "node scripts/evals/run.mjs",
+    "test": "node --experimental-strip-types --test tests/domain.test.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.17.3",

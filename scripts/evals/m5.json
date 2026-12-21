@@ -1,0 +1,39 @@
+{
+  "summary": {
+    "base": "https://twiggy-genie-zeta.vercel.app",
+    "ranAt": "2026-12-21T12:05:27.102Z",
+    "intents": 1,
+    "passed": 0,
+    "successRate": 0,
+    "constraintViolations": 0,
+    "avgToolCalls": 0,
+    "avgLatencyMs": 96368,
+    "p95LatencyMs": 96368,
+    "totalCostUsd": 0,
+    "ordersPlaced": 0,
+    "sources": [
+      "unknown"
+    ]
+  },
+  "results": [
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "ok": false,
+      "checks": [
+        false
+      ],
+      "violations": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 96368,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "",
+      "source": "unknown",
+      "attempts": 4
+    }
+  ]
+}

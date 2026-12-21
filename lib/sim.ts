@@ -1,5 +1,5 @@
 import { one, q } from './db';
-import { ORDER_STAGES, OrderStage } from './domain';
+import { ORDER_STAGES, OrderStage, stageFor } from './domain';
 
 export type Advanceable = {
   id: string;
@@ -12,16 +12,6 @@ export type Advanceable = {
 function speed(): number {
   const v = Number(process.env.SIM_SPEED || '1');
   return Number.isFinite(v) && v > 0 ? v : 1;
-}
-
-/** Where the order should be, given how long ago it was placed. */
-export function stageFor(elapsedMinutes: number, eta: number): OrderStage {
-  const pct = elapsedMinutes / Math.max(1, eta);
-  if (pct >= 1) return 'DELIVERED';
-  if (pct >= 0.65) return 'OUT_FOR_DELIVERY';
-  if (pct >= 0.25) return 'PREPARING';
-  if (pct >= 0.05) return 'ACCEPTED';
-  return 'PLACED';
 }
 
 /**

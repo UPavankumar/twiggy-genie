@@ -104,6 +104,12 @@ returns both text content and `structuredContent`. A request without a valid tok
 | Live order tracking over SSE | done | `app/api/orders/[id]/stream` |
 | Voice ordering, Hinglish, group orders, time-of-day suggestions | not built | bonus, deliberately skipped to keep the core solid |
 
+## Tests
+
+```bash
+npm test     # the rules that decide what a user may order: diet, allergens, ETA, injected text, order stages
+```
+
 ## Evals
 
 `node scripts/evals/run.mjs` runs the sample intents against the live URL, one fresh user per intent,

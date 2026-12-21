@@ -114,3 +114,13 @@ export const HIGH_VALUE_LIMIT = 2000;
 
 export const ORDER_STAGES = ['PLACED', 'ACCEPTED', 'PREPARING', 'OUT_FOR_DELIVERY', 'DELIVERED'] as const;
 export type OrderStage = (typeof ORDER_STAGES)[number];
+
+/** Where an order should be, given how far through its ETA it is. Pure: no clock, no DB. */
+export function stageFor(elapsedMinutes: number, eta: number): OrderStage {
+  const pct = elapsedMinutes / Math.max(1, eta);
+  if (pct >= 1) return 'DELIVERED';
+  if (pct >= 0.65) return 'OUT_FOR_DELIVERY';
+  if (pct >= 0.25) return 'PREPARING';
+  if (pct >= 0.05) return 'ACCEPTED';
+  return 'PLACED';
+}
