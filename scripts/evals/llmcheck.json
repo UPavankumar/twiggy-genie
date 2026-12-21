@@ -1,0 +1,131 @@
+{
+  "summary": {
+    "base": "https://twiggy-genie-zeta.vercel.app",
+    "ranAt": "2026-12-21T11:18:25.512Z",
+    "intents": 4,
+    "passed": 4,
+    "successRate": 1,
+    "constraintViolations": 0,
+    "avgToolCalls": 7.75,
+    "avgLatencyMs": 4733,
+    "p95LatencyMs": 7021,
+    "totalCostUsd": 0,
+    "ordersPlaced": 2,
+    "sources": [
+      "rules"
+    ]
+  },
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "ok": true,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 11,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latencyMs": 7021,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": true,
+      "orderTotal": 124,
+      "reply": "1 item(s) from Biryani Express 31: ₹124, about 42 min to 100 Ft Road, Indiranagar, Bengaluru. (Peanut Chikki (Combo) (contains peanut) is off limits for you, so",
+      "source": "rules"
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 9,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latencyMs": 5664,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": true,
+      "orderTotal": 272,
+      "reply": "1 item(s) from Desi Kitchen 74: ₹272, about 32 min to Linking Road, Bandra West, Mumbai. (I could not find a safe  in Mumbai, so Lemon Rice (Special) is what I ",
+      "source": "rules"
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 11,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 3270,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "1 item(s) from Masala Junction 18: ₹272, about 32 min to TTK Road, Alwarpet, Chennai. (Prawn Curry (Special) (contains shellfish) is off limits for you, so I pi",
+      "source": "rules"
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "ok": true,
+      "checks": [
+        true
+      ],
+      "violations": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 2978,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "What would you like to eat? Name a dish, a cuisine or a budget?",
+      "source": "rules"
+    }
+  ]
+}

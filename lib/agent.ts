@@ -8,9 +8,9 @@ const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
 // When the primary model hits its per-minute token limit we fall back to a smaller
 // model on a separate limit rather than dropping the user's turn.
-// Optional second model for rate-limit fallback. Off by default: only set it to a model
-// the account can actually call, otherwise a 429 becomes a confusing 404.
-const FALLBACK_MODEL = process.env.GROQ_FALLBACK_MODEL || '';
+// A second model on a separate rate-limit bucket: a 429 on the big model retries here
+// before the turn falls back to the deterministic planner.
+const FALLBACK_MODEL = process.env.GROQ_FALLBACK_MODEL || 'openai/gpt-oss-20b';
 
 export type AgentEvent =
   | { type: 'tool_call'; name: string; args: Record<string, unknown> }
