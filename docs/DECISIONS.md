@@ -73,3 +73,15 @@ Keep this current as the build goes; it is the script for the 20 minute walkthro
   could simply assert. Now `/api/chat` parses the budget out of the user's own words, stores it on the
   user row, and `place_order` refuses anything above it with `budget_exceeded`. The model cannot talk
   its way past that, which is the whole point of putting guardrails in code.
+- **The eval was measuring the wrong thing.** Pavan's read was right: a headline number produced mostly by
+  the deterministic planner says nothing about the agent. `/api/chat` now takes `require_model`, which
+  refuses to rescue a rate-limited turn with the planner, and the eval waits out a 429 and retries the same
+  intent instead. The run records, per intent, whether the model or the planner answered.
+- **The free tier is 100 requests a day**, not just 8,000 tokens a minute: Groq's own message says
+  "requests per day (RPD): Limit 100, Used 100". A 40-intent run needs about 55 requests, so the clean
+  model-only run is a fresh day of quota with nothing else touching the key.
+- **A model error must not replace the answer in the UI.** The chat panel used to swap the assistant's
+  message for the error text; now the note sits under the answer the planner produced.
+- **Deploys are verified from the app, not the dashboard.** `/api/health` reports the deployed commit, so
+  "is the live link running the commit I just pushed" is one curl. This exists because one push went out
+  with a TypeScript error and broke the build; the typecheck is now chained with `&&` before every commit.
