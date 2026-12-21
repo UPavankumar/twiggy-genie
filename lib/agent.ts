@@ -192,7 +192,7 @@ export async function* runAgent(
   ];
 
   try {
-    for (let round = 0; round < 5; round++) {
+    for (let round = 0; round < 7; round++) {
       const pending: string[] = [];
       const { content, calls, usage: u } = await callGroq(messages, openAiTools(), (t) => pending.push(t));
       usage.prompt_tokens += u.prompt_tokens;
@@ -218,14 +218,12 @@ export async function* runAgent(
         messages.push({ role: 'tool', tool_call_id: call.id, name: call.function.name, content: JSON.stringify(result).slice(0, 6000) });
       }
     }
-    yield {
-      type: 'done',
-      message: 'I have the cart ready but ran out of steps before writing a summary. Check the cart on the right and tell me to place it when you are happy.',
-      tool_calls: trace,
-      usage,
-      latency_ms: Date.now() - started,
-      source: 'llm',
-    };
+    // Out of rounds: say what is actually in the cart rather than apologising vaguely.
+    const cart = await cartView(user);
+    const message = cart.empty || !cart.items.length
+      ? 'I could not finish that one. Could you say it a different way?'
+      : `${cart.items.map((i) => `${i.qty} x ${i.name}`).join(', ')} from ${cart.restaurant?.name}: ${money(cart.total)}, about ${cart.eta_minutes} minutes. Tell me to place it and I will.`;
+    yield { type: 'done', message, tool_calls: trace, usage, latency_ms: Date.now() - started, source: 'llm' };
   } catch (err) {
     const text = err instanceof Error ? err.message : 'Agent failed';
     const limited = /Groq 429/.test(text);

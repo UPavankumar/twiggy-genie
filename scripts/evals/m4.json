@@ -1,0 +1,27 @@
+{
+  "partial": true,
+  "results": [
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 1,
+      "tools": [
+        "search_restaurants"
+      ],
+      "latencyMs": 7636,
+      "tokens": 3167,
+      "costUsd": 0.0007672499999999999,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "I couldn't find a restaurant named “Spice House 7” in Bengaluru. Did you mean Spice Kitchen 79 or another place?",
+      "source": "llm",
+      "attempts": 1
+    }
+  ]
+}
