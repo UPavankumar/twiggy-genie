@@ -101,7 +101,8 @@ export async function getMenu(args: Record<string, unknown>, ctx: ToolCtx) {
         and ($2::int is null or d.price <= $2)
         and ($3::boolean is not true or d.veg_type = 'veg')
         and ($4::boolean is not true or d.jain_friendly)
-      order by d.price asc`,
+      order by d.price asc
+      limit 25`,
     [
       restaurantId,
       args.max_price == null ? null : Number(args.max_price),
@@ -111,7 +112,7 @@ export async function getMenu(args: Record<string, unknown>, ctx: ToolCtx) {
   );
   const dishes = rows.map((d) => ({
     id: d.id, name: d.name, price: d.price, veg_type: d.veg_type, jain_friendly: d.jain_friendly,
-    spice_level: d.spice_level, allergens: d.allergens, prep_minutes: d.prep_minutes, rating: d.rating,
+    spice_level: d.spice_level, allergens: d.allergens, prep_minutes: d.prep_minutes,
     ...dishFlags(user, d),
   }));
   const visible = includeBlocked ? dishes : dishes.filter((d) => d.allowed);

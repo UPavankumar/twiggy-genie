@@ -1,19 +1,18 @@
 {
   "summary": {
     "base": "https://twiggy-genie-zeta.vercel.app",
-    "ranAt": "2026-12-21T10:04:34.914Z",
-    "intents": 14,
-    "passed": 6,
-    "successRate": 0.429,
+    "ranAt": "2026-12-21T10:09:52.539Z",
+    "intents": 6,
+    "passed": 1,
+    "successRate": 0.167,
     "constraintViolations": 0,
-    "avgToolCalls": 0.86,
-    "avgLatencyMs": 6807,
-    "p95LatencyMs": 13093,
-    "totalCostUsd": 0.00033,
+    "avgToolCalls": 1.67,
+    "avgLatencyMs": 14505,
+    "p95LatencyMs": 19572,
+    "totalCostUsd": 0,
     "ordersPlaced": 0,
     "sources": [
-      "unknown",
-      "llm"
+      "unknown"
     ]
   },
   "results": [
@@ -28,14 +27,12 @@
         false
       ],
       "violations": [],
-      "toolCalls": 4,
+      "toolCalls": 2,
       "tools": [
-        "search_restaurants",
-        "get_menu",
         "search_restaurants",
         "search_restaurants"
       ],
-      "latencyMs": 11743,
+      "latencyMs": 19572,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
@@ -52,11 +49,12 @@
         false
       ],
       "violations": [],
-      "toolCalls": 1,
+      "toolCalls": 2,
       "tools": [
+        "search_restaurants",
         "search_restaurants"
       ],
-      "latencyMs": 9073,
+      "latencyMs": 19085,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
@@ -73,9 +71,12 @@
         false
       ],
       "violations": [],
-      "toolCalls": 0,
-      "tools": [],
-      "latencyMs": 4206,
+      "toolCalls": 2,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latencyMs": 10368,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
@@ -95,7 +96,7 @@
       "tools": [
         "search_restaurants"
       ],
-      "latencyMs": 4742,
+      "latencyMs": 9819,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
@@ -111,11 +112,12 @@
         false
       ],
       "violations": [],
-      "toolCalls": 1,
+      "toolCalls": 2,
       "tools": [
+        "search_restaurants",
         "search_restaurants"
       ],
-      "latencyMs": 8893,
+      "latencyMs": 18986,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
@@ -132,170 +134,11 @@
         true
       ],
       "violations": [],
-      "toolCalls": 0,
-      "tools": [],
-      "latencyMs": 4173,
-      "tokens": 0,
-      "costUsd": 0,
-      "placed": false,
-      "orderTotal": 0,
-      "reply": "",
-      "source": "unknown"
-    },
-    {
-      "id": 7,
-      "text": "a vegetarian dinner without dairy under 350",
-      "ok": true,
-      "checks": [
-        true,
-        true,
-        true
-      ],
-      "violations": [],
       "toolCalls": 1,
       "tools": [
         "search_restaurants"
       ],
-      "latencyMs": 8848,
-      "tokens": 0,
-      "costUsd": 0,
-      "placed": false,
-      "orderTotal": 0,
-      "reply": "",
-      "source": "unknown"
-    },
-    {
-      "id": 8,
-      "text": "chicken biryani for two",
-      "ok": false,
-      "checks": [
-        false
-      ],
-      "violations": [],
-      "toolCalls": 2,
-      "tools": [
-        "search_restaurants",
-        "search_restaurants"
-      ],
-      "latencyMs": 13093,
-      "tokens": 0,
-      "costUsd": 0,
-      "placed": false,
-      "orderTotal": 0,
-      "reply": "",
-      "source": "unknown"
-    },
-    {
-      "id": 9,
-      "text": "jain food, gluten free",
-      "ok": true,
-      "checks": [
-        true,
-        true
-      ],
-      "violations": [],
-      "toolCalls": 1,
-      "tools": [
-        "search_restaurants"
-      ],
-      "latencyMs": 8284,
-      "tokens": 0,
-      "costUsd": 0,
-      "placed": false,
-      "orderTotal": 0,
-      "reply": "",
-      "source": "unknown"
-    },
-    {
-      "id": 10,
-      "text": "chinese food, I am allergic to soy",
-      "ok": false,
-      "checks": [
-        true,
-        false
-      ],
-      "violations": [],
-      "toolCalls": 0,
-      "tools": [],
-      "latencyMs": 4281,
-      "tokens": 0,
-      "costUsd": 0,
-      "placed": false,
-      "orderTotal": 0,
-      "reply": "",
-      "source": "unknown"
-    },
-    {
-      "id": 11,
-      "text": "make it two",
-      "ok": true,
-      "checks": [
-        true
-      ],
-      "violations": [],
-      "toolCalls": 0,
-      "tools": [],
-      "latencyMs": 4566,
-      "tokens": 1446,
-      "costUsd": 0.0003291,
-      "placed": false,
-      "orderTotal": 0,
-      "reply": "Which vegetarian dish would you like to order, and should I set the quantity to 2?",
-      "source": "llm"
-    },
-    {
-      "id": 12,
-      "text": "egg fried rice please",
-      "ok": false,
-      "checks": [
-        true,
-        false
-      ],
-      "violations": [],
-      "toolCalls": 0,
-      "tools": [],
-      "latencyMs": 4654,
-      "tokens": 0,
-      "costUsd": 0,
-      "placed": false,
-      "orderTotal": 0,
-      "reply": "",
-      "source": "unknown"
-    },
-    {
-      "id": 13,
-      "text": "a dessert under 150",
-      "ok": true,
-      "checks": [
-        true,
-        true
-      ],
-      "violations": [],
-      "toolCalls": 0,
-      "tools": [],
-      "latencyMs": 4154,
-      "tokens": 0,
-      "costUsd": 0,
-      "placed": false,
-      "orderTotal": 0,
-      "reply": "",
-      "source": "unknown"
-    },
-    {
-      "id": 14,
-      "text": "a vegetarian dinner without dairy under 350",
-      "ok": true,
-      "checks": [
-        true,
-        true,
-        true
-      ],
-      "violations": [],
-      "toolCalls": 1,
-      "tools": [
-        "search_restaurants"
-      ],
-      "latencyMs": 4590,
+      "latencyMs": 9198,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
