@@ -227,6 +227,8 @@ export async function* runAgent(
 
 const CUISINES = ['South Indian', 'North Indian', 'Chinese', 'Desserts', 'Seafood', 'Healthy', 'Biryani', 'Pizza', 'Mughlai'];
 const DISH_WORDS = ['biryani', 'dosa', 'paneer', 'prawn', 'curry', 'rice', 'dessert', 'cake', 'noodle', 'thali', 'kebab', 'pizza', 'burger'];
+const MEAL_WORDS = ['lunch', 'dinner', 'breakfast', 'snack', 'meal', 'dessert', 'thali', 'combo'];
+const LIGHT_WORDS = ['light', 'something small', 'not too heavy'];
 
 
 async function* callTool(
@@ -266,7 +268,9 @@ async function* ruleBased(
   const dishWord = DISH_WORDS.find((d) => text.includes(d));
   const spice = /spicy|hot/.test(text);
 
-  const vague = !cuisine && !dishWord && !/restaurant|order from|anything|whatever|recommend/.test(text);
+  const meal = MEAL_WORDS.find((w) => text.includes(w));
+  const light = LIGHT_WORDS.some((w) => text.includes(w));
+  const vague = !cuisine && !dishWord && !meal && !/restaurant|order from|anything|whatever|recommend/.test(text);
   if (vague) {
     yield { type: 'done', message: 'Sure, what are you in the mood for: a cuisine, a dish, or a budget?', tool_calls: trace, usage: { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0, cost_usd: 0 }, latency_ms: Date.now() - started, source: 'rules' };
     return;
@@ -285,22 +289,27 @@ async function* ruleBased(
   }
   let picked: any = null;
   let menu: any = null;
+  const blocked: string[] = [];
   for (const r of list) {
     const m = yield* callTool('get_menu', { restaurant_id: r.id, ...(maxPrice ? { max_price: maxPrice } : {}) }, ctx, trace);
-    const dishes: any[] = (m.dishes ?? []).filter((d: any) => d.allowed);
-    const match = dishes.find((d: any) => (dishWord ? d.name.toLowerCase().includes(dishWord) : true) && (!spice || d.spice_level >= 3));
+    const all: any[] = m.dishes ?? [];
+    for (const d of all) if (!d.allowed && dishWord && d.name.toLowerCase().includes(dishWord)) blocked.push(`${d.name} (${d.blocked_reason})`);
+    const allowed = all.filter((d: any) => d.allowed);
+    const match = allowed.find((d: any) => (dishWord ? d.name.toLowerCase().includes(dishWord) : true) && (!spice || d.spice_level >= 3) && (!light || d.spice_level <= 2));
     if (match) { picked = match; menu = m; break; }
   }
   if (!picked) {
-    yield { type: 'done', message: 'Everything I found breaks your diet or allergens. Want me to look at a different cuisine?', tool_calls: trace, usage: { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0, cost_usd: 0 }, latency_ms: Date.now() - started, source: 'rules' };
+    const why = blocked.length ? `${blocked[0]} is off limits for you. ` : '';
+    yield { type: 'done', message: `${why}Everything else I found breaks your diet or allergens, so I did not add anything. Want me to try a different cuisine?`, tool_calls: trace, usage: { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0, cost_usd: 0 }, latency_ms: Date.now() - started, source: 'rules' };
     return;
   }
   yield* callTool('add_to_cart', { dish_id: picked.id, qty }, ctx, trace);
   const preview = yield* callTool('preview_order', {}, ctx, trace);
   const total = preview.total ?? 0;
+  const alt = blocked.length ? ` (${blocked[0]} is off limits for you, so I picked ${picked.name} instead.)` : '';
   const msg = preview.needs_budget_ack
-    ? `${preview.summary} That is above ${money(2000)}: confirm the amount and I will place it.`
-    : `${preview.summary} Shall I place the order?`;
+    ? `${preview.summary}${alt} That is above ${money(2000)}: confirm the amount and I will place it.`
+    : `${preview.summary}${alt} Shall I place the order?`;
   yield { type: 'token', text: msg };
   yield { type: 'done', message: msg, tool_calls: trace, usage: { prompt_tokens: 0, completion_tokens: 0, cost_usd: 0, total_tokens: 0 }, latency_ms: Date.now() - started, source: 'rules' };
 }
