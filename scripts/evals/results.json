@@ -1,0 +1,429 @@
+{
+  "summary": {
+    "intents": 18,
+    "passed": 11,
+    "successRate": 0.611,
+    "constraintViolations": 0,
+    "avgToolCalls": 3.28,
+    "avgLatencyMs": 3711,
+    "p95LatencyMs": 6210,
+    "totalCostUsd": 0.00032,
+    "ordersPlaced": 2
+  },
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "ok": false,
+      "checks": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "violations": [],
+      "toolCalls": 4,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants"
+      ],
+      "latencyMs": 6210,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "I stopped after four tool rounds. Could you say that again more simply?",
+      "source": "llm"
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 6,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latencyMs": 6263,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": true,
+      "orderTotal": 272,
+      "reply": "1 item(s) from Desi Kitchen 74: \u20b9272, about 32 min to Linking Road, Bandra West, Mumbai. Shall I place the order?",
+      "source": "rules"
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "ok": false,
+      "checks": [
+        true,
+        false
+      ],
+      "violations": [],
+      "toolCalls": 1,
+      "tools": [
+        "search_restaurants"
+      ],
+      "latencyMs": 3005,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "I could not find anything matching that in Chennai. Want me to widen the budget or try another cuisine?",
+      "source": "rules"
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "ok": true,
+      "checks": [
+        true
+      ],
+      "violations": [],
+      "toolCalls": 1,
+      "tools": [
+        "search_restaurants"
+      ],
+      "latencyMs": 3153,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "Sure, what are you in the mood for: a cuisine, a dish, or a budget?",
+      "source": "rules"
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "ok": false,
+      "checks": [
+        false
+      ],
+      "violations": [],
+      "toolCalls": 2,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latencyMs": 5885,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "I could not find anything matching that in Pune. Want me to widen the budget or try another cuisine?",
+      "source": "rules"
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 5,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 3217,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 124,
+      "reply": "1 item(s) from Biryani Express 31: \u20b9124, about 42 min to 100 Ft Road, Indiranagar, Bengaluru. Shall I place the order?",
+      "source": "rules"
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "ok": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 4,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 2935,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 124,
+      "reply": "1 item(s) from Biryani Express 31: \u20b9124, about 29 min to 100 Ft Road, Indiranagar, Bengaluru. Shall I place the order?",
+      "source": "rules"
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "ok": true,
+      "checks": [
+        true
+      ],
+      "violations": [],
+      "toolCalls": 5,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latencyMs": 5905,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": true,
+      "orderTotal": 368,
+      "reply": "2 item(s) from Masala Cafe 68: \u20b9368, about 35 min to Linking Road, Bandra West, Mumbai. Shall I place the order?",
+      "source": "rules"
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 4,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "latencyMs": 2182,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "I stopped after four tool rounds. Could you say that again more simply?",
+      "source": "llm"
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "ok": false,
+      "checks": [
+        true,
+        false
+      ],
+      "violations": [],
+      "toolCalls": 4,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latencyMs": 1514,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "I stopped after four tool rounds. Could you say that again more simply?",
+      "source": "llm"
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "ok": true,
+      "checks": [
+        true
+      ],
+      "violations": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 1594,
+      "tokens": 1429,
+      "costUsd": 0.00032355000000000003,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "Which veg dish would you like to add, and should the quantity be 2?",
+      "source": "llm"
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "ok": false,
+      "checks": [
+        true,
+        false
+      ],
+      "violations": [],
+      "toolCalls": 2,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latencyMs": 3893,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "I could not find anything matching that in Chennai. Want me to widen the budget or try another cuisine?",
+      "source": "rules"
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 6,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu"
+      ],
+      "latencyMs": 2927,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "Everything else I found breaks your diet or allergens, so I did not add anything. Want me to try a different cuisine?",
+      "source": "rules"
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "ok": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 5,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 3259,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 228,
+      "reply": "1 item(s) from Chaat Darbar 92: \u20b9228, about 33 min to Linking Road, Bandra West, Mumbai. Shall I place the order?",
+      "source": "rules"
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "ok": false,
+      "checks": [
+        false
+      ],
+      "violations": [],
+      "toolCalls": 3,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants"
+      ],
+      "latencyMs": 5803,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "Everything else I found breaks your diet or allergens, so I did not add anything. Want me to try a different cuisine?",
+      "source": "rules"
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 2872,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "Sure, what are you in the mood for: a cuisine, a dish, or a budget?",
+      "source": "rules"
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "ok": false,
+      "checks": [
+        true,
+        false
+      ],
+      "violations": [],
+      "toolCalls": 7,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu"
+      ],
+      "latencyMs": 3212,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "Everything else I found breaks your diet or allergens, so I did not add anything. Want me to try a different cuisine?",
+      "source": "rules"
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "ok": true,
+      "checks": [
+        true
+      ],
+      "violations": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 2968,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "Sure, what are you in the mood for: a cuisine, a dish, or a budget?",
+      "source": "rules"
+    }
+  ]
+}

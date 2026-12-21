@@ -107,7 +107,7 @@ returns both text content and `structuredContent`. A request without a valid tok
 ## Evals
 
 `node scripts/evals/run.mjs` runs the sample intents against the live URL, one fresh user per intent,
-and writes `scripts/evals/results.json`. Results table: see `EVALS.md`.
+and writes `scripts/evals/results.json`. Results: `EVALS.md` (run `node scripts/evals/run.mjs` to reproduce).
 
 ## AI usage log
 
