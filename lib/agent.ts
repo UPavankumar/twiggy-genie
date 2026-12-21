@@ -85,12 +85,12 @@ export async function currentState(user: SessionUser): Promise<string> {
 }
 
 async function callGroq(messages: Msg[], tools: unknown, onToken?: (t: string) => void) {
-  // One short retry, then hand the turn to the deterministic planner. Waiting out a
-  // minute-long token window would make every reply feel broken; answering with the
-  // rule-based planner keeps the app usable and costs only prose quality.
+  // Groq tells us exactly how long the token bucket needs ("try again in 8.1s"),
+  // so wait that long rather than guessing. One retry on the big model, one on the
+  // smaller model (separate bucket), then the caller decides what to do next.
   const plan = [
-    { model: MODEL, wait: 2500 },
-    ...(FALLBACK_MODEL ? [{ model: FALLBACK_MODEL, wait: 0 }] : []),
+    { model: MODEL, retry: true },
+    ...(FALLBACK_MODEL ? [{ model: FALLBACK_MODEL, retry: true }] : []),
   ];
   let lastError: unknown;
   for (const step of plan) {
@@ -100,7 +100,9 @@ async function callGroq(messages: Msg[], tools: unknown, onToken?: (t: string) =
       lastError = err;
       const message = err instanceof Error ? err.message : String(err);
       if (!/Groq (429|5\d\d|503)/.test(message)) throw err;
-      if (step.wait) await new Promise((r) => setTimeout(r, step.wait));
+      const hint = /try again in ([\d.]+)\s*s/i.exec(message);
+      const wait = Math.min(20000, hint ? Math.ceil(Number(hint[1]) * 1000) + 800 : 3000);
+      if (step.retry) await new Promise((r) => setTimeout(r, wait));
     }
   }
   throw lastError instanceof Error ? lastError : new Error('Groq call failed');

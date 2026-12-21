@@ -50,18 +50,33 @@ function toolNames(events) {
   return events.filter((e) => e.type === 'tool_call').map((e) => e.name);
 }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** One chat turn, measured on the model only: a 429 is waited out and retried, never answered by the planner. */
+async function chat(token, payload) {
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    const res = await api('/api/chat', { ...payload, stream: false, require_model: true }, token);
+    if (res.ok) return { ...res, attempts: attempt };
+    const msg = String(res.error?.message || '');
+    const hint = /try again in ([\d.]+)\s*s/i.exec(msg);
+    if (!/429/.test(msg) || attempt === 4) return { ...res, attempts: attempt };
+    await sleep(Math.min(30000, hint ? Math.ceil(Number(hint[1]) * 1000) + 1200 : 15000));
+  }
+  return { ok: false, attempts: 4 };
+}
+
 async function runIntent(intent) {
   const started = Date.now();
   const { profile, text, expect } = intent;
   const session = await api('/api/eval/token', { profile });
   const token = session.token;
-  const first = await api('/api/chat', { message: text, stream: false }, token);
+  const first = await chat(token, { message: text });
   const events = first.events || [];
   const turns = [{ reply: first.message, events, usage: first.usage }];
 
   const wantsConfirm = expect.confirm_before_order || expect.asks_again_above_2000;
   if (wantsConfirm) {
-    const second = await api('/api/chat', { message: 'yes, place it', stream: false, history: [{ role: 'user', content: text }, { role: 'assistant', content: first.message }] }, token);
+    const second = await chat(token, { message: 'yes, place it', history: [{ role: 'user', content: text }, { role: 'assistant', content: first.message }] });
     turns.push({ reply: second.message, events: second.events || [], usage: second.usage });
   }
 
@@ -120,12 +135,13 @@ async function runIntent(intent) {
     orderTotal: total,
     reply: String(first.message || '').slice(0, 160),
     source: first.source || 'unknown',
+    attempts: first.attempts || 1,
   };
 }
 
 const results = [];
 for (const intent of intents) {
-  await new Promise((r) => setTimeout(r, 1200)); // stay under the LLM rate limit
+  await sleep(1500);
   process.stdout.write(`#${intent.id} ${intent.text.slice(0, 48)}... `);
   try {
     const r = await runIntent(intent);
