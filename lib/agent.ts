@@ -6,6 +6,9 @@ import { cartView, runTool, ToolCtx } from './tools';
 
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
+// When the primary model hits its per-minute token limit we fall back to a smaller
+// model on a separate limit rather than dropping the user's turn.
+const FALLBACK_MODEL = process.env.GROQ_FALLBACK_MODEL || 'llama-3.1-8b-instant';
 
 export type AgentEvent =
   | { type: 'tool_call'; name: string; args: Record<string, unknown> }
@@ -77,24 +80,31 @@ export async function currentState(user: SessionUser): Promise<string> {
 }
 
 async function callGroq(messages: Msg[], tools: unknown, onToken?: (t: string) => void) {
-  for (let attempt = 0; attempt < 3; attempt++) {
+  const plan = [
+    { model: MODEL, wait: 2500 },
+    { model: MODEL, wait: 6000 },
+    { model: FALLBACK_MODEL, wait: 0 },
+    { model: FALLBACK_MODEL, wait: 3000 },
+  ];
+  let lastError: unknown;
+  for (const step of plan) {
     try {
-      return await callGroqOnce(messages, tools, onToken);
+      return await callGroqOnce(messages, tools, onToken, step.model);
     } catch (err) {
+      lastError = err;
       const message = err instanceof Error ? err.message : String(err);
-      const retryable = /Groq (429|5\d\d)/.test(message);
-      if (!retryable || attempt === 2) throw err;
-      await new Promise((r) => setTimeout(r, 1200 * (attempt + 1)));
+      if (!/Groq (429|5\d\d|503)/.test(message)) throw err;
+      if (step.wait) await new Promise((r) => setTimeout(r, step.wait));
     }
   }
-  throw new Error('Groq call failed');
+  throw lastError instanceof Error ? lastError : new Error('Groq call failed');
 }
 
-async function callGroqOnce(messages: Msg[], tools: unknown, onToken?: (t: string) => void) {
+async function callGroqOnce(messages: Msg[], tools: unknown, onToken: ((t: string) => void) | undefined, model: string) {
   const res = await fetch(GROQ_URL, {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.GROQ_API_KEY}` },
-    body: JSON.stringify({ model: MODEL, messages, tools, tool_choice: 'auto', temperature: 0.2, max_tokens: 900, stream: true }),
+    body: JSON.stringify({ model, messages, tools, tool_choice: 'auto', temperature: 0.2, max_tokens: 900, stream: true }),
   });
   if (!res.ok || !res.body) {
     const text = await res.text().catch(() => '');

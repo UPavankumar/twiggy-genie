@@ -49,3 +49,7 @@ Keep this current as the build goes; it is the script for the 20 minute walkthro
   not exist yet ("make it two" with an empty cart).
 - **Groq rate limits during evals**: the eval script now spaces intents 500 ms apart and the agent
   retries a 429 or 5xx three times with backoff, instead of dropping the turn.
+- **Groq's free tier rate limit is the real constraint on the evals.** gpt-oss-120b on the free tier
+  has a per-minute token ceiling, and a 40-intent run blows through it. Two changes: the agent now
+  falls back to `llama-3.1-8b-instant` (a separate limit) after two 429s on the primary model, and the
+  eval script paces itself. This is also why a single chat turn can take 10 seconds under load.
