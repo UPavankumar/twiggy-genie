@@ -53,3 +53,6 @@ Keep this current as the build goes; it is the script for the 20 minute walkthro
   has a per-minute token ceiling, and a 40-intent run blows through it. Two changes: the agent now
   falls back to `llama-3.1-8b-instant` (a separate limit) after two 429s on the primary model, and the
   eval script paces itself. This is also why a single chat turn can take 10 seconds under load.
+- **A model error must not end the turn.** `/api/chat` used to return 500 the moment the LLM errored,
+  which threw away a perfectly good deterministic answer. Now an error is recorded as `degraded` and
+  the turn continues into the rule-based planner, so a rate limit costs prose quality, not the order.

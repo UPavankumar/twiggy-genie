@@ -182,7 +182,7 @@ export async function* runAgent(
   ];
 
   try {
-    for (let round = 0; round < 6; round++) {
+    for (let round = 0; round < 4; round++) {
       const pending: string[] = [];
       const { content, calls, usage: u } = await callGroq(messages, openAiTools(), (t) => pending.push(t));
       usage.prompt_tokens += u.prompt_tokens;
@@ -208,7 +208,7 @@ export async function* runAgent(
         messages.push({ role: 'tool', tool_call_id: call.id, name: call.function.name, content: JSON.stringify(result).slice(0, 6000) });
       }
     }
-    yield { type: 'done', message: 'I stopped after six tool rounds. Could you say that again more simply?', tool_calls: trace, usage, latency_ms: Date.now() - started, source: 'llm' };
+    yield { type: 'done', message: 'I stopped after four tool rounds. Could you say that again more simply?', tool_calls: trace, usage, latency_ms: Date.now() - started, source: 'llm' };
   } catch (err) {
     const text = err instanceof Error ? err.message : 'Agent failed';
     const limited = /Groq 429/.test(text);

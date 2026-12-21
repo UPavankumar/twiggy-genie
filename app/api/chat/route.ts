@@ -25,12 +25,19 @@ export async function POST(req: Request) {
   if (body.stream === false) {
     const events: unknown[] = [];
     let done: Record<string, unknown> | null = null;
+    let degraded: string | null = null;
     for await (const event of runAgent(auth.user, message, body.history ?? [])) {
       events.push(event);
       if (event.type === 'done') done = event as unknown as Record<string, unknown>;
-      if (event.type === 'error') return json({ ok: false, error: { code: 'agent_error', message: event.message }, events }, 500);
+      // A model error is not the end of the turn: runAgent falls back to the
+      // deterministic planner and still produces a done event, so the caller
+      // gets an answer instead of a 500.
+      if (event.type === 'error') degraded = event.message;
     }
-    return json({ ok: true, ...(done ?? {}), events });
+    if (!done) {
+      return json({ ok: false, error: { code: 'agent_error', message: degraded ?? 'No answer' }, events }, 500);
+    }
+    return json({ ok: true, ...done, ...(degraded ? { degraded } : {}), events });
   }
 
   const encoder = new TextEncoder();
