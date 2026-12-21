@@ -230,9 +230,11 @@ export async function* runAgent(
     const limited = /Groq 429/.test(text);
     yield {
       type: 'error',
-      message: limited
-        ? 'The model is rate limited right now (Groq free tier). Give it a minute and send that again; the cart and orders are unaffected.'
-        : text,
+      message: options.allowPlanner === false
+        ? text // measurement mode: keep the provider's own numbers, they say what the ceiling is
+        : limited
+          ? 'The model is rate limited right now (Groq free tier). Give it a minute and send that again; the cart and orders are unaffected.'
+          : text,
     };
     // With allowPlanner=false the caller wants to measure the model alone, so a
     // rate limit must surface as a failure it can back off and retry, not as a
