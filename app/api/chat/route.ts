@@ -19,6 +19,7 @@ export async function POST(req: Request) {
     message?: string;
     history?: { role: 'user' | 'assistant'; content: string }[];
     stream?: boolean;
+    require_model?: boolean;
   };
   const message = String(body.message ?? '').trim();
   if (!message) return json({ ok: false, error: { code: 'empty_message', message: 'Say what you want to eat.' } }, 400);
@@ -32,7 +33,7 @@ export async function POST(req: Request) {
     const events: unknown[] = [];
     let done: Record<string, unknown> | null = null;
     let degraded: string | null = null;
-    for await (const event of runAgent(auth.user, message, body.history ?? [])) {
+    for await (const event of runAgent(auth.user, message, body.history ?? [], { allowPlanner: !body.require_model })) {
       events.push(event);
       if (event.type === 'done') done = event as unknown as Record<string, unknown>;
       // A model error is not the end of the turn: runAgent falls back to the

@@ -167,6 +167,7 @@ export async function* runAgent(
   user: SessionUser,
   message: string,
   history: { role: 'user' | 'assistant'; content: string }[] = [],
+  options: { allowPlanner?: boolean } = {},
 ): AsyncGenerator<AgentEvent> {
   const started = Date.now();
   const ctx: ToolCtx = { user };
@@ -174,6 +175,10 @@ export async function* runAgent(
   const usage: Usage = { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0, cost_usd: 0 };
 
   if (!process.env.GROQ_API_KEY) {
+    if (options.allowPlanner === false) {
+      yield { type: 'error', message: 'No model configured' };
+      return;
+    }
     yield* ruleBased(user, message, ctx, trace, started);
     return;
   }
@@ -229,7 +234,10 @@ export async function* runAgent(
         ? 'The model is rate limited right now (Groq free tier). Give it a minute and send that again; the cart and orders are unaffected.'
         : text,
     };
-    yield* ruleBased(user, message, ctx, trace, started);
+    // With allowPlanner=false the caller wants to measure the model alone, so a
+    // rate limit must surface as a failure it can back off and retry, not as a
+    // planner answer that would quietly flatter the numbers.
+    if (options.allowPlanner !== false) yield* ruleBased(user, message, ctx, trace, started);
   }
 }
 
