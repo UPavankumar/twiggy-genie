@@ -1,14 +1,14 @@
 {
   "summary": {
     "base": "https://twiggy-genie-zeta.vercel.app",
-    "ranAt": "2026-12-21T11:09:16.242Z",
+    "ranAt": "2026-12-21T11:11:06.143Z",
     "intents": 8,
     "passed": 5,
     "successRate": 0.625,
     "constraintViolations": 1,
-    "avgToolCalls": 5.38,
-    "avgLatencyMs": 4871,
-    "p95LatencyMs": 9397,
+    "avgToolCalls": 5,
+    "avgLatencyMs": 4609,
+    "p95LatencyMs": 7442,
     "totalCostUsd": 0,
     "ordersPlaced": 4,
     "sources": [
@@ -29,11 +29,8 @@
       "violations": [
         "total:3720>300"
       ],
-      "toolCalls": 10,
+      "toolCalls": 7,
       "tools": [
-        "search_restaurants",
-        "get_menu",
-        "search_restaurants",
         "search_restaurants",
         "search_restaurants",
         "search_restaurants",
@@ -42,7 +39,7 @@
         "preview_order",
         "place_order"
       ],
-      "latencyMs": 9397,
+      "latencyMs": 7442,
       "tokens": 0,
       "costUsd": 0,
       "placed": true,
@@ -67,7 +64,7 @@
         "preview_order",
         "place_order"
       ],
-      "latencyMs": 5877,
+      "latencyMs": 6372,
       "tokens": 0,
       "costUsd": 0,
       "placed": true,
@@ -94,7 +91,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latencyMs": 3715,
+      "latencyMs": 2930,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
@@ -112,7 +109,7 @@
       "violations": [],
       "toolCalls": 0,
       "tools": [],
-      "latencyMs": 2899,
+      "latencyMs": 2983,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
@@ -139,7 +136,7 @@
         "preview_order",
         "place_order"
       ],
-      "latencyMs": 5604,
+      "latencyMs": 5594,
       "tokens": 0,
       "costUsd": 0,
       "placed": true,
@@ -163,7 +160,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latencyMs": 2950,
+      "latencyMs": 2995,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
@@ -188,7 +185,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latencyMs": 2948,
+      "latencyMs": 2959,
       "tokens": 0,
       "costUsd": 0,
       "placed": false,
@@ -212,7 +209,7 @@
         "preview_order",
         "place_order"
       ],
-      "latencyMs": 5575,
+      "latencyMs": 5597,
       "tokens": 0,
       "costUsd": 0,
       "placed": true,

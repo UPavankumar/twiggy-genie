@@ -340,7 +340,8 @@ async function* ruleBased(
   // 2. Structure: budget and quantity.
   const maxPrice = parseBudgetCap(message);
   const forN = /\bfor\s+(two|three|four|2|3|4|5)\b/.exec(text);
-  const countMatch = /\b(\d{1,2})\s+(?:x\s+)?[a-z]/.exec(text);
+  const UNITS = new Set(['minute', 'minutes', 'min', 'mins', 'hour', 'hours', 'km', 'rs', 'rupee', 'rupees', 'people', 'person', 'pax', 'star', 'stars', 'pm', 'am']);
+  const countMatch = [...text.matchAll(/\b(\d{1,2})\s*(?:x\s+)?([a-z]+)/g)].find((m) => !UNITS.has(m[2])) ?? null;
   const qty = Math.min(
     30,
     forN ? ({ two: 2, three: 3, four: 4 } as Record<string, number>)[forN[1]] ?? Number(forN[1]) : countMatch ? Number(countMatch[1]) : 1,
@@ -379,6 +380,7 @@ async function* ruleBased(
   }
 
   let picked: any = null;
+  let fallbackPick: any = null;
   const blocked: string[] = [];
   for (const r of list) {
     const menu = yield* callTool('get_menu', { restaurant_id: r.id, ...(maxPrice ? { max_price: maxPrice } : {}) }, ctx, trace);
@@ -388,12 +390,16 @@ async function* ruleBased(
     const scored = allowed
       .map((d: any) => ({ d, score: matched.filter((w) => d.name.toLowerCase().includes(w)).length }))
       .sort((a: any, b: any) => b.score - a.score);
-    if (scored.length) { picked = scored[0].d; break; }
+    if (scored.length && scored[0].score > 0) { picked = scored[0].d; break; }
+    if (!fallbackPick && scored.length) fallbackPick = scored[0].d;
   }
   if (!picked) {
-    const why = blocked.length ? `${blocked[0]} is off limits for you. ` : '';
-    yield answer(`${why}Nothing I found fits your diet and allergies, so I did not add anything. Want me to try a different cuisine?`);
-    return;
+    if (!fallbackPick) {
+      const why = blocked.length ? `${blocked[0]} is off limits for you. ` : '';
+      yield answer(`${why}Nothing I found fits your diet and allergies, so I did not add anything. Want me to try a different cuisine?`);
+      return;
+    }
+    picked = fallbackPick;
   }
 
   yield* callTool('add_to_cart', { dish_id: picked.id, qty }, ctx, trace);
@@ -404,7 +410,9 @@ async function* ruleBased(
   }
   const notes: string[] = [];
   if (blocked.length) notes.push(`${blocked[0]} is off limits for you, so I picked ${picked.name} instead`);
-  else if (!matched.some((w) => picked.name.toLowerCase().includes(w))) notes.push(`I picked ${picked.name} as the closest match`);
+  else if (!matched.some((w) => picked.name.toLowerCase().includes(w))) {
+    notes.push(`I could not find a safe ${matched.join(' ')} in ${user.city}, so ${picked.name} is what I would order instead`);
+  }
   if (user.allergens.length) notes.push(`nothing in it has ${user.allergens.join(' or ')}`);
   if (user.diet !== 'nonveg') notes.push(`it is ${user.diet}`);
   const note = notes.length ? ` (${notes.join('; ')}.)` : '';
