@@ -4,13 +4,24 @@ import { money } from './domain';
 import { openAiTools } from './spec';
 import { cartView, runTool, ToolCtx } from './tools';
 
-const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
-const MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
-// When the primary model hits its per-minute token limit we fall back to a smaller
-// model on a separate limit rather than dropping the user's turn.
-// A second model on a separate rate-limit bucket: a 429 on the big model retries here
-// before the turn falls back to the deterministic planner.
-const FALLBACK_MODEL = process.env.GROQ_FALLBACK_MODEL || 'openai/gpt-oss-20b';
+type Provider = { name: string; url: string; apiKey?: string; model: string };
+// Completely free, no card: Groq free models each sit on their own daily token
+// bucket, so chaining them multiplies the free budget before the planner answers.
+// Optional OpenRouter :free models add another free bucket if a key is set.
+function providers(): Provider[] {
+  const list: Provider[] = [];
+  if (process.env.GROQ_API_KEY) {
+    const models = (process.env.GROQ_MODELS || 'openai/gpt-oss-120b,openai/gpt-oss-20b,qwen/qwen3.8-27b')
+      .split(',').map((m) => m.trim()).filter(Boolean);
+    for (const model of models)
+      list.push({ name: 'Groq', url: 'https://api.groq.com/openai/v1/chat/completions', apiKey: process.env.GROQ_API_KEY, model });
+  }
+  if (process.env.OPENROUTER_API_KEY)
+    list.push({ name: 'OpenRouter', url: 'https://openrouter.ai/api/v1/chat/completions', apiKey: process.env.OPENROUTER_API_KEY, model: process.env.OPENROUTER_MODEL || 'openai/gpt-oss-120b:free' });
+  return list;
+}
+export function llmConfigured() { return providers().length > 0; }
+export function primaryModel() { return providers()[0]?.model ?? 'none'; }
 
 export type AgentEvent =
   | { type: 'tool_call'; name: string; args: Record<string, unknown> }
@@ -83,43 +94,47 @@ export async function currentState(user: SessionUser): Promise<string> {
   return lines.join('\n');
 }
 
-async function callGroq(messages: Msg[], tools: unknown, onToken?: (t: string) => void, measureOnly = false) {
+async function callModel(messages: Msg[], tools: unknown, onToken?: (t: string) => void, measureOnly = false) {
   // Groq tells us exactly how long the token bucket needs ("try again in 8.1s"),
   // so wait that long rather than guessing. One retry on the big model, one on the
   // smaller model (separate bucket), then the caller decides what to do next.
   // A measurement turn is one model, so the number in EVALS.md is about that model. A live
   // turn may fall back to the smaller model on a different bucket rather than drop the user.
-  const plan = measureOnly
-    ? [{ model: MODEL, retry: true }]
-    : [{ model: MODEL, retry: true }, ...(FALLBACK_MODEL ? [{ model: FALLBACK_MODEL, retry: true }] : [])];
+  const all = providers();
+  const plan = measureOnly ? all.slice(0, 1) : all;
   let lastError: unknown;
   for (const step of plan) {
     try {
-      return await callGroqOnce(messages, tools, onToken, step.model);
+      return await callProviderOnce(messages, tools, onToken, step);
     } catch (err) {
       lastError = err;
       const message = err instanceof Error ? err.message : String(err);
-      if (!/Groq (429|5\d\d|503)/.test(message)) throw err;
+      const rateLimited = /(Groq|OpenRouter) (429|5\d\d|503)/.test(message);
+      // A model that was retired or renamed must not kill the whole turn: skip to the
+      // next provider instead, the same way a rate limit does. Anything else (a bad key,
+      // a malformed request) is a real error and goes back to the caller.
+      const modelProblem = /(Groq|OpenRouter) (400|404|422)/.test(message) && /model|decommission|not found|unsupported|does not exist/i.test(message);
+      if (!rateLimited && !modelProblem) throw err;
       const hint = /try again in ([\d.]+)\s*s/i.exec(message);
-      const wait = Math.min(20000, hint ? Math.ceil(Number(hint[1]) * 1000) + 800 : 3000);
+      const wait = rateLimited ? Math.min(20000, hint ? Math.ceil(Number(hint[1]) * 1000) + 800 : 3000) : 0;
       // Wait out the limit rather than losing the turn. Groq's free tier caps tokens per
       // minute, so a turn with four tool rounds can hit the ceiling part way through; the
       // hinted wait is usually enough to finish the round it was on.
-      if (step.retry) await new Promise((r) => setTimeout(r, wait));
+      await new Promise((r) => setTimeout(r, wait));
     }
   }
-  throw lastError instanceof Error ? lastError : new Error('Groq call failed');
+  throw lastError instanceof Error ? lastError : new Error('Model call failed');
 }
 
-async function callGroqOnce(messages: Msg[], tools: unknown, onToken: ((t: string) => void) | undefined, model: string) {
-  const res = await fetch(GROQ_URL, {
+async function callProviderOnce(messages: Msg[], tools: unknown, onToken: ((t: string) => void) | undefined, provider: Provider) {
+  const res = await fetch(provider.url, {
     method: 'POST',
-    headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.GROQ_API_KEY}` },
-    body: JSON.stringify({ model, messages, tools, tool_choice: 'auto', temperature: 0.2, max_tokens: 600, stream: true }),
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${provider.apiKey}` },
+    body: JSON.stringify({ model: provider.model, messages, tools, tool_choice: 'auto', temperature: 0.2, max_tokens: 600, stream: true }),
   });
   if (!res.ok || !res.body) {
     const text = await res.text().catch(() => '');
-    throw new Error(`Groq ${res.status}: ${text.slice(0, 300)}`);
+    throw new Error(`${provider.name} ${res.status}: ${text.slice(0, 300)}`);
   }
   let content = '';
   const calls: { id: string; type: 'function'; function: { name: string; arguments: string } }[] = [];
@@ -166,7 +181,7 @@ async function callGroqOnce(messages: Msg[], tools: unknown, onToken: ((t: strin
 /**
  * The Genie agent loop: model -> tool -> model, up to six rounds. Emits events so
  * the web app can show the tool trace live. Falls back to a deterministic
- * rule-based planner when no GROQ_API_KEY is configured.
+ * rule-based planner when no model API key is configured.
  */
 export async function* runAgent(
   user: SessionUser,
@@ -179,7 +194,7 @@ export async function* runAgent(
   const trace: { name: string; ok: boolean; args: unknown }[] = [];
   const usage: Usage = { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0, cost_usd: 0 };
 
-  if (!process.env.GROQ_API_KEY) {
+  if (!llmConfigured()) {
     if (options.allowPlanner === false) {
       yield { type: 'error', message: 'No model configured' };
       return;
@@ -198,7 +213,7 @@ export async function* runAgent(
   try {
     for (let round = 0; round < 7; round++) {
       const pending: string[] = [];
-      const { content, calls, usage: u } = await callGroq(messages, openAiTools(), (t) => pending.push(t), options.allowPlanner === false);
+      const { content, calls, usage: u } = await callModel(messages, openAiTools(), (t) => pending.push(t), options.allowPlanner === false);
       usage.prompt_tokens += u.prompt_tokens;
       usage.completion_tokens += u.completion_tokens;
       if (calls.length === 0) {
@@ -230,13 +245,13 @@ export async function* runAgent(
     yield { type: 'done', message, tool_calls: trace, usage, latency_ms: Date.now() - started, source: 'llm' };
   } catch (err) {
     const text = err instanceof Error ? err.message : 'Agent failed';
-    const limited = /Groq 429/.test(text);
+    const limited = /(Groq|OpenRouter) 429/.test(text);
     yield {
       type: 'error',
       message: options.allowPlanner === false
         ? text // measurement mode: keep the provider's own numbers, they say what the ceiling is
         : limited
-          ? 'The model is rate limited right now (Groq free tier). Give it a minute and send that again; the cart and orders are unaffected.'
+          ? 'The model is rate limited right now. Give it a minute and send that again; the cart and orders are unaffected.'
           : text,
     };
     // With allowPlanner=false the caller wants to measure the model alone, so a

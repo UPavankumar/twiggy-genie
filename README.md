@@ -27,7 +27,7 @@ The first request creates the schema and seeds the catalogue from `data/*.json` 
 {"ok":true,"service":"twiggy-genie","restaurants":120,"dishes":3000,"llm":true,"model":"openai/gpt-oss-120b"}
 ```
 
-`GROQ_API_KEY` is optional. Without it the agent falls back to a deterministic rule-based planner, so
+`GROQ_API_KEY` is optional. Free Groq models are chained across their separate daily buckets, with optional OpenRouter :free models after them. No card needed for either. Without it the agent falls back to a deterministic rule-based planner, so
 the API, the MCP server and the evals still run; replies are just plainer.
 
 ## Get a test token (this is what the hidden tests use)

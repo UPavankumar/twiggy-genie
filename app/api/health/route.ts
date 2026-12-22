@@ -1,5 +1,6 @@
 import { ensureReady, one } from '@/lib/db';
 import { json } from '@/lib/http';
+import { llmConfigured, primaryModel } from '@/lib/agent';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -14,8 +15,8 @@ export async function GET() {
       service: 'twiggy-genie',
       restaurants: Number(r?.n ?? 0),
       dishes: Number(d?.n ?? 0),
-      llm: Boolean(process.env.GROQ_API_KEY),
-      model: process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
+      llm: llmConfigured(),
+      model: primaryModel(),
       commit: (process.env.VERCEL_GIT_COMMIT_SHA || 'local').slice(0, 7),
       time: new Date().toISOString(),
     });
