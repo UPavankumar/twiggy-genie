@@ -103,8 +103,7 @@ export async function getMenu(args: Record<string, unknown>, ctx: ToolCtx) {
         and ($2::int is null or d.price <= $2)
         and ($3::boolean is not true or d.veg_type = 'veg')
         and ($4::boolean is not true or d.jain_friendly)
-      order by d.price asc
-      limit 15`,
+      order by d.price asc`,
     [
       restaurantId,
       args.max_price == null ? null : Number(args.max_price),

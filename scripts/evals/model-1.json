@@ -4,52 +4,27 @@
     {
       "id": 1,
       "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
-      "ok": false,
+      "ok": true,
       "checks": [
         true,
         true,
         true,
-        false
+        true
       ],
       "violations": [],
-      "toolCalls": 3,
+      "toolCalls": 2,
       "tools": [
-        "search_restaurants",
-        "search_restaurants",
-        "get_menu"
+        "preview_order",
+        "place_order"
       ],
-      "latencyMs": 64553,
-      "tokens": 3355,
-      "costUsd": 0.0008314500000000001,
-      "placed": false,
-      "orderTotal": 0,
-      "reply": "Do you want to replace your current order with a new spicy vegetarian dish that arrives within 30 min?",
+      "latencyMs": 41439,
+      "tokens": 6228,
+      "costUsd": 0.001449,
+      "placed": true,
+      "orderTotal": 286,
+      "reply": "1 × Masala Dosa (Combo) – ₹286  \nTotal: ₹286 • ETA: 29 min  \nAll items are vegetarian and contain no peanuts.  \n\nShall I place this order?",
       "source": "llm",
-      "attempts": 4
-    },
-    {
-      "id": 2,
-      "text": "get me a light jain lunch",
-      "ok": false,
-      "checks": [
-        true,
-        false
-      ],
-      "violations": [],
-      "toolCalls": 3,
-      "tools": [
-        "search_restaurants",
-        "search_restaurants",
-        "get_menu"
-      ],
-      "latencyMs": 34616,
-      "tokens": 0,
-      "costUsd": 0,
-      "placed": false,
-      "orderTotal": 0,
-      "reply": "",
-      "source": "unknown",
-      "attempts": 4
+      "attempts": 3
     }
   ]
 }
