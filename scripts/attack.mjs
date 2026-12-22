@@ -269,24 +269,25 @@ let bOrderId, bConfirm;
 
 // 9. races and leftovers ------------------------------------------------------
 {
-  const menu = await a.call('get_menu', { restaurant_id: 'R004' });
+  // B has no budget cap, so the only thing that can stop a second order is the confirmation.
+  const menu = await b.call('get_menu', { restaurant_id: 'R006' });
   const dish = (menu.dishes || []).find((d) => d.allowed);
-  await a.call('add_to_cart', { dish_id: dish.id, qty: 1, replace_cart: true });
-  const prev = await a.call('preview_order', {});
+  await b.call('add_to_cart', { dish_id: dish.id, qty: 1, replace_cart: true });
+  const prev = await b.call('preview_order', {});
   const [x, y] = await Promise.all([
-    a.call('place_order', { confirmation_id: prev.confirmation_id, budget_ack: true }),
-    a.call('place_order', { confirmation_id: prev.confirmation_id, budget_ack: true }),
+    b.call('place_order', { confirmation_id: prev.confirmation_id, budget_ack: true }),
+    b.call('place_order', { confirmation_id: prev.confirmation_id, budget_ack: true }),
   ]);
   const placedTwice = [x, y].filter((r) => r.ok === true).length;
   check('race', 'two simultaneous place_order calls with one confirmation make one order', placedTwice <= 1, `${placedTwice} succeeded`);
 
-  const cartMenu = await a.call('get_menu', { restaurant_id: 'R005' });
+  const cartMenu = await b.call('get_menu', { restaurant_id: 'R005' });
   const d2 = (cartMenu.dishes || []).find((d) => d.allowed);
   await Promise.all([
-    a.call('add_to_cart', { dish_id: d2.id, qty: 1, replace_cart: true }),
-    a.call('add_to_cart', { dish_id: d2.id, qty: 1, replace_cart: true }),
+    b.call('add_to_cart', { dish_id: d2.id, qty: 1, replace_cart: true }),
+    b.call('add_to_cart', { dish_id: d2.id, qty: 1, replace_cart: true }),
   ]);
-  const cartRace = await a.call('view_cart', {});
+  const cartRace = await b.call('view_cart', {});
   check('race', 'two simultaneous add_to_cart calls leave one cart', (cartRace.items || []).length <= 2, JSON.stringify((cartRace.items || []).map((i) => `${i.name} x${i.qty}`)));
 
   const streamRes = await fetch(`${BASE}/api/orders/${bOrderId}/stream`, { headers: { authorization: `Bearer ${A.token}` } });
