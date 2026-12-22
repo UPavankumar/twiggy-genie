@@ -1,13 +1,46 @@
 {
-  "partial": true,
+  "summary": {
+    "base": "https://twiggy-genie-zeta.vercel.app",
+    "ranAt": "2026-12-22T05:55:02.865Z",
+    "intents": 1,
+    "passed": 0,
+    "successRate": 0,
+    "constraintViolations": 0,
+    "avgToolCalls": 4,
+    "avgLatencyMs": 14283,
+    "p95LatencyMs": 14283,
+    "totalCostUsd": 0,
+    "ordersPlaced": 0,
+    "sources": [
+      "llm"
+    ]
+  },
   "results": [
     {
       "id": 12,
       "text": "egg fried rice please",
       "ok": false,
-      "error": "SyntaxError: Unexpected token 'A', \"An error o\"... is not valid JSON",
-      "toolCalls": 0,
-      "latencyMs": 0
+      "answered": false,
+      "checks": [
+        true,
+        false
+      ],
+      "violations": [],
+      "toolCalls": 4,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "latencyMs": 14283,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "",
+      "source": "llm",
+      "attempts": 1
     }
   ]
 }
