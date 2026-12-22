@@ -1,0 +1,31 @@
+{
+  "partial": true,
+  "results": [
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "ok": false,
+      "answered": false,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 4,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "add_to_cart"
+      ],
+      "latencyMs": 31507,
+      "tokens": 7701,
+      "costUsd": 0.0014539499999999999,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "",
+      "source": "llm",
+      "attempts": 2
+    }
+  ]
+}

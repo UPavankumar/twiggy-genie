@@ -1,0 +1,47 @@
+{
+  "summary": {
+    "base": "https://twiggy-genie-zeta.vercel.app",
+    "ranAt": "2026-12-22T04:46:12.092Z",
+    "intents": 1,
+    "passed": 1,
+    "successRate": 1,
+    "constraintViolations": 0,
+    "avgToolCalls": 4,
+    "avgLatencyMs": 3622,
+    "p95LatencyMs": 3622,
+    "totalCostUsd": 0.0022,
+    "ordersPlaced": 0,
+    "sources": [
+      "llm"
+    ]
+  },
+  "results": [
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "ok": true,
+      "answered": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 4,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 3622,
+      "tokens": 12809,
+      "costUsd": 0.0021985499999999996,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "1 item(s) from Chaat Hub 1: ₹286, about 29 min to 100 Ft Road, Indiranagar, Bengaluru.  \nDoes this look good?",
+      "source": "llm",
+      "attempts": 1
+    }
+  ]
+}

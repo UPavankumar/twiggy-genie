@@ -25,6 +25,9 @@ const FROM = Number(flag('--from', '1'));
 const TO = Number(flag('--to', '40'));
 const OUT = flag('--out', 'results.json');
 const IDS = flag('--ids', '');
+// Gap between intents. Groq's free tier refills 8,000 tokens a minute and a turn spends
+// about 12k across its tool rounds, so the bucket needs roughly a minute and a half to refill.
+const PACE = Number(flag('--pace', '20000'));
 const wanted = IDS ? new Set(IDS.split(',').map((n) => Number(n.trim()))) : null;
 const intents = JSON.parse(readFileSync(join(root, 'data', 'intents.json'), 'utf8'))
   .filter((i) => (wanted ? wanted.has(i.id) : i.id >= FROM && i.id <= TO));
@@ -57,17 +60,24 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** One chat turn, measured on the model only: a 429 is waited out and retried, never answered by the planner. */
 async function chat(token, payload) {
-  for (let attempt = 1; attempt <= 4; attempt++) {
+  for (let attempt = 1; attempt <= 3; attempt++) {
     const res = await api('/api/chat', { ...payload, stream: false, require_model: true }, token);
     if (res.ok) return { ...res, attempts: attempt };
     const msg = String(res.error?.message || '');
     const hint = /try again in ([\d.]+)\s*s/i.exec(msg);
-    if (!/429/.test(msg) || attempt === 4) return { ...res, attempts: attempt };
+    const seconds = hint ? Number(hint[1]) : 0;
+    // A per-minute limit clears in under two minutes; a per-day limit does not. When the
+    // provider asks for longer than two minutes there is no point retrying this turn or
+    // the next few, so the run stops and keeps what it has instead of burning the quota.
+    if (/per day/.test(msg) || seconds > 120) return { ok: false, rpd: true, attempts: attempt, error: msg };
+    if (!/429/.test(msg) || attempt === 3) return { ...res, attempts: attempt };
     // Steady pace beats bursts: Groq refills a token bucket continuously, and a burst of retries just keeps it empty.
-    await sleep(Math.max(25000, Math.min(45000, hint ? Math.ceil(Number(hint[1]) * 1000) + 8000 : 25000)));
+    await sleep(Math.max(25000, Math.min(90000, seconds * 1000 + 10000)));
   }
-  return { ok: false, attempts: 4 };
+  return { ok: false, attempts: 3 };
 }
+
+const names0 = (r) => (r.events || []).filter((e) => e.type === 'tool_call').length;
 
 async function runIntent(intent) {
   const started = Date.now();
@@ -75,12 +85,14 @@ async function runIntent(intent) {
   const session = await api('/api/eval/token', { profile });
   const token = session.token;
   const first = await chat(token, { message: text });
+  if (first.rpd) return { id: intent.id, text, ok: false, answered: false, rateLimited: true, checks: [], violations: [], toolCalls: 0, latencyMs: 0, tokens: 0, costUsd: 0, placed: false, orderTotal: 0, reply: '', source: 'llm', attempts: first.attempts };
   const events = first.events || [];
   const turns = [{ reply: first.message, events, usage: first.usage }];
 
   const wantsConfirm = expect.confirm_before_order || expect.asks_again_above_2000;
   if (wantsConfirm) {
     const second = await chat(token, { message: 'yes, place it', history: [{ role: 'user', content: text }, { role: 'assistant', content: first.message }] });
+    if (second.rpd) return { id: intent.id, text, ok: false, answered: false, rateLimited: true, checks: [], violations: [], toolCalls: names0(first), latencyMs: Date.now() - started, tokens: first.usage?.total_tokens || 0, costUsd: 0, placed: false, orderTotal: 0, reply: String(first.message || '').slice(0, 160), source: first.source || 'llm', attempts: second.attempts };
     turns.push({ reply: second.message, events: second.events || [], usage: second.usage });
   }
 
@@ -148,13 +160,16 @@ async function runIntent(intent) {
 }
 
 const results = [];
+let stopped = null;
 for (const intent of intents) {
-  await sleep(20000); // one request every ~20s keeps the bucket above the reserve
+  if (stopped) break;
+  await sleep(PACE); // one request every ~20s keeps the bucket above the reserve
   process.stdout.write(`#${intent.id} ${intent.text.slice(0, 48)}... `);
   try {
     const r = await runIntent(intent);
     results.push(r);
-    console.log(r.ok ? 'PASS' : `FAIL (${r.violations.join(',') || r.checks.join(',')})`);
+    if (r.rateLimited) stopped = r.id;
+    console.log(r.ok ? 'PASS' : r.rateLimited ? 'RATE LIMITED (no result)' : `FAIL (${r.violations.join(',') || r.checks.join(',')})`);
   } catch (err) {
     results.push({ id: intent.id, text: intent.text, ok: false, error: String(err).slice(0, 200), toolCalls: 0, latencyMs: 0 });
     console.log('ERROR', String(err).slice(0, 80));

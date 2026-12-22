@@ -87,10 +87,11 @@ async function callGroq(messages: Msg[], tools: unknown, onToken?: (t: string) =
   // Groq tells us exactly how long the token bucket needs ("try again in 8.1s"),
   // so wait that long rather than guessing. One retry on the big model, one on the
   // smaller model (separate bucket), then the caller decides what to do next.
-  const plan = [
-    { model: MODEL, retry: true },
-    ...(FALLBACK_MODEL ? [{ model: FALLBACK_MODEL, retry: true }] : []),
-  ];
+  // A measurement turn is one model, so the number in EVALS.md is about that model. A live
+  // turn may fall back to the smaller model on a different bucket rather than drop the user.
+  const plan = measureOnly
+    ? [{ model: MODEL, retry: true }]
+    : [{ model: MODEL, retry: true }, ...(FALLBACK_MODEL ? [{ model: FALLBACK_MODEL, retry: true }] : [])];
   let lastError: unknown;
   for (const step of plan) {
     try {
@@ -101,8 +102,10 @@ async function callGroq(messages: Msg[], tools: unknown, onToken?: (t: string) =
       if (!/Groq (429|5\d\d|503)/.test(message)) throw err;
       const hint = /try again in ([\d.]+)\s*s/i.exec(message);
       const wait = Math.min(20000, hint ? Math.ceil(Number(hint[1]) * 1000) + 800 : 3000);
-      // In measurement mode the caller does the waiting and retrying, so one pass per model.
-      if (step.retry && !measureOnly) await new Promise((r) => setTimeout(r, wait));
+      // Wait out the limit rather than losing the turn. Groq's free tier caps tokens per
+      // minute, so a turn with four tool rounds can hit the ceiling part way through; the
+      // hinted wait is usually enough to finish the round it was on.
+      if (step.retry) await new Promise((r) => setTimeout(r, wait));
     }
   }
   throw lastError instanceof Error ? lastError : new Error('Groq call failed');
