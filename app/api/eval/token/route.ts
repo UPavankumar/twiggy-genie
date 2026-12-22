@@ -1,4 +1,4 @@
-import { one } from '@/lib/db';
+import { one, tx } from '@/lib/db';
 import { createSession } from '@/lib/auth';
 import { CITY_CENTERS, DIETS } from '@/lib/domain';
 import { ensureReady } from '@/lib/db';
@@ -37,20 +37,29 @@ export async function POST(req: Request) {
   // A hose guard, not a lock. The hidden tests have to mint their own profiles, so this
   // endpoint cannot require auth; what it can do is stop a script filling the database.
   // The ceiling is far above any real eval run: forty intents mint forty tokens.
+  //
+  // The count and the insert have to be one serialised step. Counting first and inserting
+  // after looks right and is not: 123 simultaneous requests all read the same count and all
+  // got through. An advisory lock makes the pair atomic across every serverless instance.
   const ceiling = Number(process.env.EVAL_MINT_PER_MINUTE || 120);
-  const recent = await one<{ n: number }>(
-    `select count(*)::int as n from users where is_eval and created_at > now() - interval '1 minute'`,
-  );
-  if ((recent?.n ?? 0) >= ceiling) {
-    return fail('mint_rate_limited', `More than ${ceiling} eval users were minted in the last minute. Try again in a minute.`, 429);
-  }
   const tag = Math.random().toString(36).slice(2, 8);
 
-  const user = await one<{ id: string }>(
-    `insert into users (email, name, diet, allergens, budget, city, address_line, lat, lng, is_eval)
-     values ($1, $2, $3, $4, $5, $6, $7, $8, $9, true) returning id`,
-    [`eval-${Date.now()}-${tag}@twiggy.test`, `Eval ${tag}`, diet, allergens, budget, city, address, center.lat, center.lng],
-  );
-  const token = await createSession(user!.id, 7);
-  return json({ token, user_id: user!.id, profile: { diet, allergens, city, budget, address_line: address } });
+  const user = await tx<{ id: string } | null>(async (c) => {
+    await c.query(`select pg_advisory_xact_lock(hashtext('eval-token-mint'))`);
+    const recent = await c.query<{ n: number }>(
+      `select count(*)::int as n from users where is_eval and created_at > now() - interval '1 minute'`,
+    );
+    if ((recent.rows[0]?.n ?? 0) >= ceiling) return null;
+    const ins = await c.query<{ id: string }>(
+      `insert into users (email, name, diet, allergens, budget, city, address_line, lat, lng, is_eval)
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, true) returning id`,
+      [`eval-${Date.now()}-${tag}@twiggy.test`, `Eval ${tag}`, diet, allergens, budget, city, address, center.lat, center.lng],
+    );
+    return ins.rows[0] ?? null;
+  });
+  if (!user) {
+    return fail('mint_rate_limited', `More than ${ceiling} eval users were minted in the last minute. Try again in a minute.`, 429);
+  }
+  const token = await createSession(user.id, 7);
+  return json({ token, user_id: user.id, profile: { diet, allergens, city, budget, address_line: address } });
 }
