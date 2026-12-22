@@ -1,0 +1,13 @@
+{
+  "partial": true,
+  "results": [
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "ok": false,
+      "error": "SyntaxError: Unexpected token 'A', \"An error o\"... is not valid JSON",
+      "toolCalls": 0,
+      "latencyMs": 0
+    }
+  ]
+}
