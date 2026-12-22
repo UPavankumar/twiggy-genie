@@ -12,7 +12,9 @@ The holdout intents were never run while the agent was being fixed. They were ru
 ## Model-only run (22 Dec, partial)
 
 The number that matters for agent quality is the one the model produces, not the planner. This run sets
-`require_model`, so a rate-limited turn fails and is retried instead of being answered by the planner.
+`require_model`, so a rate-limited turn fails and is retried instead of being answered by the planner, and
+an intent only counts as a result if the turn actually produced an answer (a turn that never ran is not a
+pass, even when it broke no rule).
 
 **Measured on the model: 8 intents.** 7 pass: 1, 2, 3, 4, 6, 8, 10.
 Failures: 5.
@@ -20,10 +22,9 @@ Intent 5 is the Pune data gap: there is no paneer biryani anywhere in Pune in th
 there), so the model correctly offers alternatives and the intent's "ask again above Rs 2,000" expectation
 cannot be reached. That is the dataset, not the agent.
 
-**Not measured: 32 intents** (7, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40). Every one of them was
-attempted and hit Groq's rate limit on every retry inside the call. They are not failures; they have no
-result. The complete 40-intent table above was produced with the planner fallback available, and it is
-labelled that way on purpose.
+**Not measured: 32 intents** (7, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40). Each was attempted and hit
+Groq's rate limit on every retry inside the call. They are not failures; they have no result. The complete
+40-intent table above was produced with the planner fallback available, and it is labelled that way.
 
 Why the model run cannot be finished at this pace: one turn reserves about 2,800 tokens because the tool
 schemas and the cart state travel with every round, and the free tier allows 8,000 tokens a minute and 100

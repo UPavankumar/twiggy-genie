@@ -123,10 +123,14 @@ async function runIntent(intent) {
 
   const usage = turns.reduce((s, t) => s + (t.usage?.total_tokens || 0), 0);
   const cost = turns.reduce((s, t) => s + (t.usage?.cost_usd || 0), 0);
+  // An intent only counts as a result if the turn actually produced an answer.
+  // Otherwise "no violations" would score a pass for a turn that never ran.
+  const answered = Boolean(first.ok) && Boolean(String(first.message || '').trim());
   return {
     id: intent.id,
     text,
-    ok: checks.length ? checks.every(Boolean) : violations.length === 0,
+    ok: answered && (checks.length ? checks.every(Boolean) : violations.length === 0),
+    answered,
     checks,
     violations,
     toolCalls: names.length,
