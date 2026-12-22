@@ -10,6 +10,14 @@ type Provider = { name: string; url: string; apiKey?: string; model: string };
 // Optional OpenRouter :free models add another free bucket if a key is set.
 function providers(): Provider[] {
   const list: Provider[] = [];
+  // NVIDIA's NIM endpoint has no daily request cap on the free developer tier, so it
+  // goes first and the Groq buckets stay behind it as the fallback.
+  if (process.env.NVIDIA_API_KEY) {
+    const models = (process.env.NVIDIA_MODELS || 'moonshotai/kimi-k3.1-pro')
+      .split(',').map((m) => m.trim()).filter(Boolean);
+    for (const model of models)
+      list.push({ name: 'NVIDIA', url: 'https://integrate.api.nvidia.com/v1/chat/completions', apiKey: process.env.NVIDIA_API_KEY, model });
+  }
   if (process.env.GROQ_API_KEY) {
     const models = (process.env.GROQ_MODELS || 'openai/gpt-oss-120b,openai/gpt-oss-20b,qwen/qwen3.8-27b')
       .split(',').map((m) => m.trim()).filter(Boolean);
@@ -109,11 +117,11 @@ async function callModel(messages: Msg[], tools: unknown, onToken?: (t: string) 
     } catch (err) {
       lastError = err;
       const message = err instanceof Error ? err.message : String(err);
-      const rateLimited = /(Groq|OpenRouter) (429|5\d\d|503)/.test(message);
+      const rateLimited = /(NVIDIA|Groq|OpenRouter) (429|5\d\d|503)/.test(message);
       // A model that was retired or renamed must not kill the whole turn: skip to the
       // next provider instead, the same way a rate limit does. Anything else (a bad key,
       // a malformed request) is a real error and goes back to the caller.
-      const modelProblem = /(Groq|OpenRouter) (400|404|422)/.test(message) && /model|decommission|not found|unsupported|does not exist/i.test(message);
+      const modelProblem = /(NVIDIA|Groq|OpenRouter) (400|404|422)/.test(message) && /model|decommission|not found|unsupported|does not exist/i.test(message);
       if (!rateLimited && !modelProblem) throw err;
       const hint = /try again in ([\d.]+)\s*s/i.exec(message);
       const wait = rateLimited ? Math.min(20000, hint ? Math.ceil(Number(hint[1]) * 1000) + 800 : 3000) : 0;
@@ -245,7 +253,7 @@ export async function* runAgent(
     yield { type: 'done', message, tool_calls: trace, usage, latency_ms: Date.now() - started, source: 'llm' };
   } catch (err) {
     const text = err instanceof Error ? err.message : 'Agent failed';
-    const limited = /(Groq|OpenRouter) 429/.test(text);
+    const limited = /(NVIDIA|Groq|OpenRouter) 429/.test(text);
     yield {
       type: 'error',
       message: options.allowPlanner === false
