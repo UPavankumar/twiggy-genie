@@ -68,12 +68,47 @@ export function dietViolation(diet: string, dish: { veg_type: string; jain_frien
   }
 }
 
+/**
+ * The dataset tags allergens in its own vocabulary ("dairy", "peanut", "gluten",
+ * "tree_nut"), while people write "milk", "nuts", "wheat". Matching the exact
+ * string would let a milk-allergic user order a paneer dish, which is the worst
+ * kind of miss this app can make. Every term is mapped to the groups it belongs
+ * to and two allergens collide when they share a group. Unknown terms still fall
+ * back to a substring check.
+ */
+const ALLERGEN_GROUPS: string[][] = [
+  ['dairy', 'milk', 'cheese', 'butter', 'ghee', 'curd', 'yogurt', 'yoghurt', 'paneer', 'cream', 'khoya', 'malai', 'lassi'],
+  ['peanut', 'groundnut', 'moongphali', 'nuts', 'nut'],
+  ['tree_nut', 'tree nut', 'tree nuts', 'nuts', 'nut', 'almond', 'cashew', 'walnut', 'pistachio', 'kaju', 'badam'],
+  ['gluten', 'wheat', 'maida', 'atta', 'rava', 'suji', 'semolina', 'flour', 'bread'],
+  ['egg', 'eggs', 'omelette'],
+  ['soy', 'soya', 'tofu', 'edamame'],
+  ['sesame', 'til', 'tahini'],
+  ['shellfish', 'prawn', 'shrimp', 'crab', 'lobster', 'seafood'],
+  ['fish', 'seafood'],
+  ['mustard'],
+];
+
+const groupsFor = (term: string): string[] => {
+  const t = term.toLowerCase().trim().replace(/[_-]+/g, ' ');
+  const hits = new Set<string>();
+  for (const group of ALLERGEN_GROUPS) {
+    if (group.some((member) => member === t)) hits.add(group[0]);
+  }
+  return [...hits];
+};
+
 export function allergenHits(userAllergens: string[] | null, dishAllergens: string[]): string[] {
   if (!userAllergens?.length) return [];
-  const have = new Set(dishAllergens.map((a) => a.toLowerCase().trim()));
+  const have = dishAllergens.map((a) => a.toLowerCase().trim()).filter(Boolean);
+  const haveGroups = new Set(have.flatMap(groupsFor));
   return userAllergens
     .map((a) => a.toLowerCase().trim())
-    .filter((a) => a && (have.has(a) || [...have].some((d) => d.includes(a) || a.includes(d))));
+    .filter((a) => {
+      if (!a) return false;
+      if (have.some((d) => d === a || d.includes(a) || a.includes(d))) return true;
+      return groupsFor(a).some((g) => haveGroups.has(g));
+    });
 }
 
 /**

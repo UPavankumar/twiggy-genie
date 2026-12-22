@@ -31,6 +31,13 @@ test('allergens match exactly and by containment, case-insensitively', () => {
   assert.deepEqual(allergenHits(['Peanut'], ['peanuts']), ['peanut']);
   assert.deepEqual(allergenHits(['dairy'], ['soy']), []);
   assert.deepEqual(allergenHits([], ['peanut']), []);
+  // People write the everyday word, the dataset uses its own. Both must collide.
+  assert.deepEqual(allergenHits(['milk'], ['dairy']), ['milk']);
+  assert.deepEqual(allergenHits(['nuts'], ['peanut']), ['nuts']);
+  assert.deepEqual(allergenHits(['nuts'], ['tree_nut']), ['nuts']);
+  assert.deepEqual(allergenHits(['wheat'], ['gluten']), ['wheat']);
+  assert.deepEqual(allergenHits(['dairy'], ['paneer']), ['dairy']); // a milk allergy covers paneer
+  assert.deepEqual(allergenHits(['peanut'], ['tree_nut']), []); // a peanut allergy is not a tree-nut allergy
   assert.deepEqual(allergenHits(null, ['peanut']), []);
 });
 

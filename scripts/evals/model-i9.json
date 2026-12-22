@@ -1,0 +1,38 @@
+{
+  "summary": {
+    "base": "https://twiggy-genie-zeta.vercel.app",
+    "ranAt": "2026-12-22T04:53:36.593Z",
+    "intents": 1,
+    "passed": 0,
+    "successRate": 0,
+    "constraintViolations": 0,
+    "avgToolCalls": 0,
+    "avgLatencyMs": 0,
+    "p95LatencyMs": 0,
+    "totalCostUsd": 0,
+    "ordersPlaced": 0,
+    "sources": [
+      "llm"
+    ]
+  },
+  "results": [
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "ok": false,
+      "answered": false,
+      "rateLimited": true,
+      "checks": [],
+      "violations": [],
+      "toolCalls": 0,
+      "latencyMs": 0,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "",
+      "source": "llm",
+      "attempts": 1
+    }
+  ]
+}
