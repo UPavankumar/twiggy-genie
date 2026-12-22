@@ -1,5 +1,5 @@
 {
-  "measured": 8,
+  "measured": 9,
   "passed": [
     1,
     2,
@@ -7,7 +7,8 @@
     4,
     6,
     8,
-    10
+    10,
+    11
   ],
   "failed": [
     5
@@ -15,7 +16,6 @@
   "not_measured": [
     7,
     9,
-    11,
     12,
     13,
     14,
@@ -227,6 +227,26 @@
       "placed": false,
       "orderTotal": 0,
       "reply": "I couldn\u2019t find any vegetarian Chinese restaurants in Hyderabad that avoid soy. Would you like to consider a different cuisine?",
+      "source": "llm",
+      "attempts": 1
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "ok": true,
+      "answered": true,
+      "checks": [
+        true
+      ],
+      "violations": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 1776,
+      "tokens": 1251,
+      "costUsd": 0.00027404999999999997,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "What would you like to order (vegetarian) and have two of?",
       "source": "llm",
       "attempts": 1
     }

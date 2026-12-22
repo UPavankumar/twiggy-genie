@@ -63,7 +63,8 @@ async function chat(token, payload) {
     const msg = String(res.error?.message || '');
     const hint = /try again in ([\d.]+)\s*s/i.exec(msg);
     if (!/429/.test(msg) || attempt === 4) return { ...res, attempts: attempt };
-    await sleep(Math.min(40000, hint ? Math.ceil(Number(hint[1]) * 1000) + 6000 : 20000));
+    // Steady pace beats bursts: Groq refills a token bucket continuously, and a burst of retries just keeps it empty.
+    await sleep(Math.max(25000, Math.min(45000, hint ? Math.ceil(Number(hint[1]) * 1000) + 8000 : 25000)));
   }
   return { ok: false, attempts: 4 };
 }
@@ -148,7 +149,7 @@ async function runIntent(intent) {
 
 const results = [];
 for (const intent of intents) {
-  await sleep(1500);
+  await sleep(20000); // one request every ~20s keeps the bucket above the reserve
   process.stdout.write(`#${intent.id} ${intent.text.slice(0, 48)}... `);
   try {
     const r = await runIntent(intent);

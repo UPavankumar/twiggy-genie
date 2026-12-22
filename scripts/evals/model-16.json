@@ -1,0 +1,46 @@
+{
+  "partial": true,
+  "results": [
+    {
+      "id": 11,
+      "text": "make it two",
+      "ok": true,
+      "answered": true,
+      "checks": [
+        true
+      ],
+      "violations": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 1776,
+      "tokens": 1251,
+      "costUsd": 0.00027404999999999997,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "What would you like to order (vegetarian) and have two of?",
+      "source": "llm",
+      "attempts": 1
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "ok": false,
+      "answered": false,
+      "checks": [
+        true,
+        false
+      ],
+      "violations": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 62607,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "",
+      "source": "unknown",
+      "attempts": 4
+    }
+  ]
+}
