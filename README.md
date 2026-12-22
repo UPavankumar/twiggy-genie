@@ -138,6 +138,18 @@ and writes `scripts/evals/results.json`. Results: `EVALS.md` (run `node scripts/
   deterministic code, not the model.
 - The dataset's planted prompt injections are stripped at seed time and never reach the model.
 
+## What I would do with more time
+
+- **Split the MCP server into its own service** once the tool layer needs to scale independently of the
+  web app. `lib/tools.ts` is the seam.
+- **A queue for the order simulator** instead of computing stages on read, so an order can move without
+  a reader, plus push notifications to the app.
+- **Real payments and a delivery partner integration**, which is where the interesting failure modes are.
+- **Voice and Hinglish**, which were in the bonus list and were deliberately skipped to keep the core
+  solid. The tool layer would not change; only the input side would.
+- **A bigger model budget for the evals.** The model-only run is limited by Groq's free tier (100 requests
+  a day), not by the product; see EVALS.md.
+
 ## Docs
 
 - `ARCHITECTURE.md`: diagram, data model, request flows, trade-offs.
