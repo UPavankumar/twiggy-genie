@@ -9,45 +9,41 @@ Two numbers, because the tuning set and the holdout are not the same thing.
 
 The holdout intents were never run while the agent was being fixed. They were run once, at the end, and these are the numbers.
 
-## Model-only run (in progress, 22-25 Dec)
+## Model-only run (complete, 22 Dec)
 
 The number that matters for agent quality is the one the model produces, not the planner. This run sets
-`require_model`, so a rate-limited turn fails and is retried instead of being answered by the planner, and
-an intent only counts if the turn actually produced an answer.
+`require_model`, so a turn that cannot reach the model fails and is retried rather than being answered by
+the planner, and an intent only counts if the turn actually produced an answer.
 
-Measurement mode pins the **first** provider only, Groq `openai/gpt-oss-120b`, so the number below is that
-model alone and nothing else inflates it. A live turn is different: it chains the free buckets,
-`gpt-oss-120b` then `gpt-oss-20b` then `qwen/qwen3.8-27b`, then optional OpenRouter `:free` models, then the
-deterministic planner. So a real user sees the planner far less often than this measurement suggests; the
-measurement is the pessimistic, single-model floor.
+| model-only run | intents | passed | success rate | constraint violations | avg tool calls | avg latency | p95 | orders placed |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| qwen/qwen4-35b-a3b on NVIDIA NIM | 40 | 37 | 92.5% | 0 | 4.58 | 16.2 s | 42.6 s | 5 |
 
-**Measured on the model so far: 9 of 40.** 8 pass: 1, 2, 3, 4, 6, 8, 10, 11.
-Failures: 5.
-Intent 5 is the Pune data gap: there is no paneer biryani anywhere in Pune in the dataset (68 exist, none
-there), so the model correctly offers alternatives and the intent's "ask again above Rs 2,000" expectation
-cannot be reached. That is the dataset, not the agent.
+**All 40 intents are measured. 37 pass, 3 fail, and all three failures are gaps in the dataset rather than
+agent mistakes**, checked by counting the dishes file directly:
 
-**Not measured yet: 31** (7, 9, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40). Every one was attempted and
-hit Groq's free-tier limit. They are not failures; they have no result yet. The complete 40-intent table
-above was produced with the planner fallback available, and it is labelled that way.
+| # | request | what the data actually has |
+| --- | --- | --- |
+| 5 | 10 paneer biryanis for the office (Pune) | zero paneer biryani dishes in Pune |
+| 15 | chicken biryani for two (Delhi) | zero chicken biryani dishes in Delhi |
+| 29 | chicken biryani for two (Pune) | zero chicken biryani dishes in Pune |
 
-Why this is slow: the free tier allows 8,000 tokens a minute and 100 requests a day, and a turn spends
-about 12,000 tokens across its tool rounds because the tool schemas and the cart state travel with every
-round. That is roughly one intent every ninety seconds at a steady pace, and the daily request cap is
-rolling, so capacity returns as yesterday's requests age out rather than at a fixed hour. The remaining
-intents therefore land in spaced chunks. The Dev tier would make it a two-minute run.
+The same request in Mumbai passes, because Mumbai has 23 chicken biryani dishes across open restaurants.
+The agent's answer in each failing case is the true one: it says the dish is not available in that city and
+offers what is. An intent that requires placing an order cannot pass when the catalogue has nothing to
+order, so these are reported as dataset gaps, not as model failures, and they are not hidden by dropping
+the intents.
 
-## The measurement ceiling (why the model-only run is not finished)
+Measurement mode pins the **first** provider only, so this number is `qwen/qwen4-35b-a3b` on NVIDIA and
+nothing else inflates it. A live turn is different: it tries `qwen/qwen4-35b-a3b`, then
+`nvidia/nemotron-3.5-lightning-30b-a3b`, then the Groq buckets (`gpt-oss-120b`, `gpt-oss-20b`,
+`qwen/qwen3.8-27b`), then optional OpenRouter `:free` models, then the deterministic planner. A real user
+therefore sees the planner less often than this single-model number suggests.
 
-Groq's free tier allows **100 requests per day** per organisation, on top of 8,000 tokens per minute.
-A full 40-intent run needs about 50-55 model requests, so it is one day of quota with nothing else
-touching the key. The numbers above were produced while the quota was being spent, which is exactly why
-most turns fell to the planner. `node scripts/evals/run.mjs` with `require_model` set is the model-only
-measurement; it is the same script, the same checks, no planner rescue.
-
-Model-only results banked so far: intents 1, 2, 3, 4, 6 and 7 pass on the model alone. Intent 5 cannot
-pass for a data reason: there is no paneer biryani anywhere in Pune in the dataset (68 exist, none in
-Pune), so the request has no safe answer and the agent correctly offers alternatives.
+Earlier in the day, before the NVIDIA provider was added, 10 intents were measured on Groq
+`openai/gpt-oss-120b`: 1, 2, 3, 4, 6, 7, 8, 10 and 11 passed, and 5 failed for the Pune data reason above.
+Those results are kept in `scripts/evals/model-*.json`. They are a different model and are not mixed into
+the table.
 
 ## Read this before trusting the number
 
@@ -57,7 +53,10 @@ Pune), so the request has no safe answer and the agent correctly offers alternat
 
 - The checks are conservative by design: they read tool results, never the model's prose, to decide whether a diet, an allergen, a budget or a confirmation rule was respected.
 
-## Per intent
+## Per intent (planner-inclusive run)
+
+This table is the earlier run with the planner available. The model-only table at the top is the one to
+quote: same intents, 37 of 40 pass, and 5, 15 and 29 fail because the dataset has no such dish in that city.
 
 | # | set | request | result | tool calls | note |
 | --- | --- | --- | --- | --- | --- |

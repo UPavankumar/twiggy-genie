@@ -1,0 +1,152 @@
+{
+  "summary": {
+    "base": "https://twiggy-genie-zeta.vercel.app",
+    "ranAt": "2026-12-22T06:03:29.998Z",
+    "intents": 5,
+    "passed": 5,
+    "successRate": 1,
+    "constraintViolations": 0,
+    "avgToolCalls": 4.4,
+    "avgLatencyMs": 14073,
+    "p95LatencyMs": 29489,
+    "totalCostUsd": 0,
+    "ordersPlaced": 1,
+    "sources": [
+      "llm"
+    ]
+  },
+  "results": [
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "ok": true,
+      "answered": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 1,
+      "tools": [
+        "search_restaurants"
+      ],
+      "latencyMs": 4285,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "I couldn't find a restaurant called Spice House 7 in Bengaluru — the closest matches were Spice Kitchen 79 (Desserts) and a few North Indian places. Would you l",
+      "source": "llm",
+      "attempts": 1
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "ok": true,
+      "answered": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 6,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 29489,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "Masala Dosa (Combo) from Chaat Hub 1, Rs 286, no dairy and veg, ETA about 29 min. Total Rs 286, within your Rs 350 budget. Shall I place it?",
+      "source": "llm",
+      "attempts": 1
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "ok": true,
+      "answered": true,
+      "checks": [
+        true
+      ],
+      "violations": [],
+      "toolCalls": 5,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latencyMs": 19597,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": true,
+      "orderTotal": 368,
+      "reply": "Two Hyderabadi Chicken Biryani (Special) from Masala Cafe 68, Rs 184 each, total Rs 368, about 38 min to Bandra West. Both are nonveg and fit your diet. Shall I",
+      "source": "llm",
+      "attempts": 1
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "ok": true,
+      "answered": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 7,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 11463,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "Tadka Express 33 has Jain, gluten-free options: Paneer Butter Masala Rs 184 and Jeera Rice (Special) Rs 184, total Rs 368, about 20 min to Hauz Khas Village. Bo",
+      "source": "llm",
+      "attempts": 1
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "ok": true,
+      "answered": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 3,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latencyMs": 5529,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "Sorry, there are no Chinese restaurants available in Hyderabad right now, so I can't order that. Nearby open options include South Indian (Dosa Darbar 58, Tiffi",
+      "source": "llm",
+      "attempts": 1
+    }
+  ]
+}

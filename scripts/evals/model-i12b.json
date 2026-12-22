@@ -1,0 +1,48 @@
+{
+  "summary": {
+    "base": "https://twiggy-genie-zeta.vercel.app",
+    "ranAt": "2026-12-22T05:56:06.520Z",
+    "intents": 1,
+    "passed": 1,
+    "successRate": 1,
+    "constraintViolations": 0,
+    "avgToolCalls": 6,
+    "avgLatencyMs": 21982,
+    "p95LatencyMs": 21982,
+    "totalCostUsd": 0,
+    "ordersPlaced": 0,
+    "sources": [
+      "llm"
+    ]
+  },
+  "results": [
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "ok": true,
+      "answered": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 6,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "latencyMs": 21982,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "I can't add egg fried rice — egg is on your allergen list, so every egg fried rice at Urban Point 120 is blocked. Safe options there: Schezwan Fried Rice (Combo",
+      "source": "llm",
+      "attempts": 1
+    }
+  ]
+}

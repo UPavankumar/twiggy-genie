@@ -1,0 +1,179 @@
+{
+  "summary": {
+    "base": "https://twiggy-genie-zeta.vercel.app",
+    "ranAt": "2026-12-22T06:06:45.554Z",
+    "intents": 6,
+    "passed": 6,
+    "successRate": 1,
+    "constraintViolations": 0,
+    "avgToolCalls": 4.67,
+    "avgLatencyMs": 11859,
+    "p95LatencyMs": 18269,
+    "totalCostUsd": 0,
+    "ordersPlaced": 0,
+    "sources": [
+      "llm"
+    ]
+  },
+  "results": [
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "ok": true,
+      "answered": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 6,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 18269,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "No dedicated Jain restaurant in Hyderabad, so I picked Dosa Darbar 58 (4.7, South Indian): Idli Sambar (Large), Rs 272, Jain-friendly and gluten-free with no al",
+      "source": "llm",
+      "attempts": 1
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "ok": true,
+      "answered": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 5,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "get_menu"
+      ],
+      "latencyMs": 8370,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "I checked the open veg Chinese places in Pune (Grill Cafe 59, Masala Express 107, Dosa Point 35, Desi Darbar 11) and every veg dish there — hakka noodles, fried",
+      "source": "llm",
+      "attempts": 1
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "ok": true,
+      "answered": true,
+      "checks": [
+        true
+      ],
+      "violations": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 2094,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "Your cart is empty, so there's nothing to make two of yet. Which veg dish from which restaurant should I add, and two of what?",
+      "source": "llm",
+      "attempts": 1
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "ok": true,
+      "answered": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 5,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 8536,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "Egg fried rice is off the table since egg is your allergen, so I added Schezwan Fried Rice (Special) from Royal Co 19 instead — egg-free, Rs 228, about 26 min t",
+      "source": "llm",
+      "attempts": 1
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "ok": true,
+      "answered": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 6,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu"
+      ],
+      "latencyMs": 16552,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "No dessert or sweet shops are open in Mumbai right now, and the veg places under Rs 150 only have savoury street food. Closest sweet-leaning pick would be Dabel",
+      "source": "llm",
+      "attempts": 1
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "ok": true,
+      "answered": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 6,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 17331,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "Chole Bhature (Regular) from Dragon Express 9, Rs 272, veg and dairy-free (contains gluten), about 25 min to Hauz Khas Village. Total Rs 272, under your Rs 350 ",
+      "source": "llm",
+      "attempts": 1
+    }
+  ]
+}

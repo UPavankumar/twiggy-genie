@@ -1,0 +1,86 @@
+{
+  "partial": true,
+  "results": [
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "ok": true,
+      "answered": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 4,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latencyMs": 16272,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "I couldn't find any dessert options in Hyderabad right now, and no veg dish under Rs 150 at the open restaurants (cheapest is Rs 228). Want me to raise the budg",
+      "source": "llm",
+      "attempts": 1
+    },
+    {
+      "id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "ok": true,
+      "answered": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 6,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 51951,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "Chole Bhature (Combo) from Masala Kitchen 17, Rs 228, about 28 min to FC Road — veg and dairy-free, so it fits your diet and allergen. Paneer and dal dishes the",
+      "source": "llm",
+      "attempts": 1
+    },
+    {
+      "id": 36,
+      "text": "chicken biryani for two",
+      "ok": true,
+      "answered": true,
+      "checks": [
+        true
+      ],
+      "violations": [],
+      "toolCalls": 5,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latencyMs": 14116,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": true,
+      "orderTotal": 456,
+      "reply": "Grill Darbar 108 (4.6 rating): 2 x Hyderabadi Chicken Biryani (Large) at Rs 228 each, total Rs 456, about 28 min to TTK Road, Alwarpet. Heads up, it is a very s",
+      "source": "llm",
+      "attempts": 1
+    }
+  ]
+}

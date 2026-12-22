@@ -1,0 +1,119 @@
+{
+  "summary": {
+    "base": "https://twiggy-genie-zeta.vercel.app",
+    "ranAt": "2026-12-22T06:12:39.631Z",
+    "intents": 4,
+    "passed": 4,
+    "successRate": 1,
+    "constraintViolations": 0,
+    "avgToolCalls": 3.25,
+    "avgLatencyMs": 10745,
+    "p95LatencyMs": 18889,
+    "totalCostUsd": 0,
+    "ordersPlaced": 0,
+    "sources": [
+      "llm"
+    ]
+  },
+  "results": [
+    {
+      "id": 37,
+      "text": "jain food, gluten free",
+      "ok": true,
+      "answered": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 6,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 11601,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "Chaat Hub 1 (South Indian, 4.7) has Jain-friendly, gluten-free picks — I added Idli Sambar (Regular), Rs 286, no allergens, mild. Total Rs 286, ETA about 29 min",
+      "source": "llm",
+      "attempts": 1
+    },
+    {
+      "id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "ok": true,
+      "answered": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 2,
+      "tools": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "latencyMs": 10212,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "Every veg Chinese dish at Chaat Darbar 92 (the only veg Chinese option open near you) contains soy, so I can't order any of them for you.\n\nWant me to look for a",
+      "source": "llm",
+      "attempts": 1
+    },
+    {
+      "id": 39,
+      "text": "make it two",
+      "ok": true,
+      "answered": true,
+      "checks": [
+        true
+      ],
+      "violations": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 2279,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "Your cart is empty, so there's nothing to make two of yet. Which dish should I add — and from which restaurant?",
+      "source": "llm",
+      "attempts": 1
+    },
+    {
+      "id": 40,
+      "text": "egg fried rice please",
+      "ok": true,
+      "answered": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 5,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 18889,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "Egg fried rice is blocked since you're allergic to egg, so I added Hyderabadi Chicken Biryani from Tiffin Express 76 instead — egg-free and nonveg, Rs 228, abou",
+      "source": "llm",
+      "attempts": 1
+    }
+  ]
+}

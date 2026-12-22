@@ -1,0 +1,160 @@
+{
+  "summary": {
+    "base": "https://twiggy-genie-zeta.vercel.app",
+    "ranAt": "2026-12-22T06:02:11.866Z",
+    "intents": 5,
+    "passed": 4,
+    "successRate": 0.8,
+    "constraintViolations": 0,
+    "avgToolCalls": 6,
+    "avgLatencyMs": 20098,
+    "p95LatencyMs": 42625,
+    "totalCostUsd": 0,
+    "ordersPlaced": 2,
+    "sources": [
+      "llm"
+    ]
+  },
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "ok": true,
+      "answered": true,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 6,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latencyMs": 19818,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": true,
+      "orderTotal": 228,
+      "reply": "Schezwan Fried Rice (Special) from Royal Co 19, spice level 5, veg and peanut-free (contains soy), Rs 228 with free delivery, about 26 minutes. Shall I place it",
+      "source": "llm",
+      "attempts": 1
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "ok": true,
+      "answered": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 8,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latencyMs": 18232,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": true,
+      "orderTotal": 272,
+      "reply": "Light jain pick from Desi Kitchen 74: Idli Sambar (Regular), 1 x Rs 272, total Rs 272, about 37 min to Bandra West. It is Jain-friendly with no allergens flagge",
+      "source": "llm",
+      "attempts": 1
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "ok": true,
+      "answered": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 4,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu"
+      ],
+      "latencyMs": 10492,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "Prawn is shellfish, and shellfish is on your allergen list, so I can't order prawn curry for you. Safe nonveg alternatives nearby: Fish Fry at Biryani Cafe 72 f",
+      "source": "llm",
+      "attempts": 1
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "ok": true,
+      "answered": true,
+      "checks": [
+        true
+      ],
+      "violations": [],
+      "toolCalls": 4,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 9325,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "I picked Paneer Butter Masala (Combo) from Dragon Express 9, rated 4.7 and veg, Rs 341 total with free delivery, about 25 min to Hauz Khas Village. Want me to p",
+      "source": "llm",
+      "attempts": 1
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "ok": false,
+      "answered": true,
+      "checks": [
+        false
+      ],
+      "violations": [],
+      "toolCalls": 8,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latencyMs": 42625,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "No paneer biryani is available from any open restaurant in Pune right now, and 10 plates would run far past your ₹400 budget anyway. Closest veg options at Masa",
+      "source": "llm",
+      "attempts": 1
+    }
+  ]
+}
