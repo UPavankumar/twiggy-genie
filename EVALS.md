@@ -9,24 +9,26 @@ Two numbers, because the tuning set and the holdout are not the same thing.
 
 The holdout intents were never run while the agent was being fixed. They were run once, at the end, and these are the numbers.
 
-## Model-only run (in progress, 22 Dec)
+## Model-only run (22 Dec, partial)
 
-The number that matters for agent quality is the one produced by the model, not the planner. This run
-uses `require_model`, so a rate-limited turn fails and is retried instead of being answered by the planner.
+The number that matters for agent quality is the one the model produces, not the planner. This run sets
+`require_model`, so a rate-limited turn fails and is retried instead of being answered by the planner.
 
-Measured so far, each answered by the model alone: intents 1, 2, 3, 4, 6, 8 and 10 pass. Intent 5 fails
-for a data reason, not a product one (there is no paneer biryani in Pune anywhere in the dataset, and the
-agent correctly offers alternatives instead of inventing one). That is 7 of 8 measured.
+**Measured on the model: 8 intents.** 7 pass: 1, 2, 3, 4, 6, 8, 10.
+Failures: 5.
+Intent 5 is the Pune data gap: there is no paneer biryani anywhere in Pune in the dataset (68 exist, none
+there), so the model correctly offers alternatives and the intent's "ask again above Rs 2,000" expectation
+cannot be reached. That is the dataset, not the agent.
 
-The rest are not measured yet. The free tier is 100 requests a day and 8,000 tokens a minute, and a single
-turn reserves about 2,800 tokens because the tool schemas and the cart state travel with every round. In
-practice that is one intent every 40-60 seconds, and the daily request budget is spent before 40 intents
-are done. Nothing here is a product failure: the same intents pass end to end when the planner is allowed
-to take over (table above).
+**Not measured: 32 intents** (7, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40). Every one of them was
+attempted and hit Groq's rate limit on every retry inside the call. They are not failures; they have no
+result. The complete 40-intent table above was produced with the planner fallback available, and it is
+labelled that way on purpose.
 
-What would change it: the Dev tier (1,000 requests a minute, 250,000 tokens a minute) turns this into a
-two-minute run. Until then the honest statement is "the model answers these correctly when it can be
-reached; the complete 40-intent run above was produced with the planner fallback available".
+Why the model run cannot be finished at this pace: one turn reserves about 2,800 tokens because the tool
+schemas and the cart state travel with every round, and the free tier allows 8,000 tokens a minute and 100
+requests a day. That is roughly one intent every 40-60 seconds with nothing else touching the key. The Dev
+tier (1,000 requests a minute, 250,000 tokens a minute) turns it into a two-minute run.
 
 ## The measurement ceiling (why the model-only run is not finished)
 

@@ -1,5 +1,5 @@
 {
-  "model_measured": 8,
+  "measured": 8,
   "passed": [
     1,
     2,
@@ -12,9 +12,39 @@
   "failed": [
     5
   ],
-  "not_run": [
+  "not_measured": [
     7,
-    9
+    9,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
   ],
   "results": [
     {
@@ -156,31 +186,6 @@
       "attempts": 1
     },
     {
-      "id": 7,
-      "text": "a vegetarian dinner without dairy under 350",
-      "ok": true,
-      "checks": [
-        true,
-        true,
-        true
-      ],
-      "violations": [],
-      "toolCalls": 3,
-      "tools": [
-        "search_restaurants",
-        "get_menu",
-        "preview_order"
-      ],
-      "latencyMs": 58956,
-      "tokens": 0,
-      "costUsd": 0,
-      "placed": false,
-      "orderTotal": 0,
-      "reply": "",
-      "source": "unknown",
-      "attempts": 4
-    },
-    {
       "id": 8,
       "text": "chicken biryani for two",
       "ok": true,
@@ -201,30 +206,6 @@
       "reply": "2\u202f\u00d7\u202fHyderabadi Chicken Biryani (Special) \u2013\u202f\u20b9368  \nTotal\u202f\u20b9368 \u2022 ETA\u202f\u2248\u202f38\u202fmin to Linking Road, Bandra West, Mumbai.  \nAll items fit your non\u2011veg diet.  \n\nShall I ",
       "source": "llm",
       "attempts": 3
-    },
-    {
-      "id": 9,
-      "text": "jain food, gluten free",
-      "ok": true,
-      "checks": [
-        true,
-        true
-      ],
-      "violations": [],
-      "toolCalls": 3,
-      "tools": [
-        "search_restaurants",
-        "search_restaurants",
-        "get_menu"
-      ],
-      "latencyMs": 38825,
-      "tokens": 0,
-      "costUsd": 0,
-      "placed": false,
-      "orderTotal": 0,
-      "reply": "",
-      "source": "unknown",
-      "attempts": 4
     },
     {
       "id": 10,

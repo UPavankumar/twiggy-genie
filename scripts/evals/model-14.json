@@ -1,0 +1,24 @@
+{
+  "partial": true,
+  "results": [
+    {
+      "id": 11,
+      "text": "make it two",
+      "ok": false,
+      "checks": [
+        false
+      ],
+      "violations": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 61522,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "",
+      "source": "unknown",
+      "attempts": 4
+    }
+  ]
+}

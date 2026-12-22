@@ -24,7 +24,10 @@ const flag = (name, fallback) => { const i = args.indexOf(name); return i >= 0 ?
 const FROM = Number(flag('--from', '1'));
 const TO = Number(flag('--to', '40'));
 const OUT = flag('--out', 'results.json');
-const intents = JSON.parse(readFileSync(join(root, 'data', 'intents.json'), 'utf8')).filter((i) => i.id >= FROM && i.id <= TO);
+const IDS = flag('--ids', '');
+const wanted = IDS ? new Set(IDS.split(',').map((n) => Number(n.trim()))) : null;
+const intents = JSON.parse(readFileSync(join(root, 'data', 'intents.json'), 'utf8'))
+  .filter((i) => (wanted ? wanted.has(i.id) : i.id >= FROM && i.id <= TO));
 
 async function api(path, body, token) {
   const res = await fetch(`${BASE}${path}`, {
