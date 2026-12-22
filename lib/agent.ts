@@ -112,7 +112,7 @@ async function callGroqOnce(messages: Msg[], tools: unknown, onToken: ((t: strin
   const res = await fetch(GROQ_URL, {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.GROQ_API_KEY}` },
-    body: JSON.stringify({ model, messages, tools, tool_choice: 'auto', temperature: 0.2, max_tokens: 900, stream: true }),
+    body: JSON.stringify({ model, messages, tools, tool_choice: 'auto', temperature: 0.2, max_tokens: 600, stream: true }),
   });
   if (!res.ok || !res.body) {
     const text = await res.text().catch(() => '');

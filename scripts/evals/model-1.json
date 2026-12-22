@@ -1,0 +1,55 @@
+{
+  "partial": true,
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "ok": false,
+      "checks": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "violations": [],
+      "toolCalls": 3,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "latencyMs": 64553,
+      "tokens": 3355,
+      "costUsd": 0.0008314500000000001,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "Do you want to replace your current order with a new spicy vegetarian dish that arrives within 30 min?",
+      "source": "llm",
+      "attempts": 4
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "ok": false,
+      "checks": [
+        true,
+        false
+      ],
+      "violations": [],
+      "toolCalls": 3,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "latencyMs": 34616,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "",
+      "source": "unknown",
+      "attempts": 4
+    }
+  ]
+}

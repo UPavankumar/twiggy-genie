@@ -60,7 +60,7 @@ async function chat(token, payload) {
     const msg = String(res.error?.message || '');
     const hint = /try again in ([\d.]+)\s*s/i.exec(msg);
     if (!/429/.test(msg) || attempt === 4) return { ...res, attempts: attempt };
-    await sleep(Math.min(30000, hint ? Math.ceil(Number(hint[1]) * 1000) + 1200 : 15000));
+    await sleep(Math.min(40000, hint ? Math.ceil(Number(hint[1]) * 1000) + 6000 : 20000));
   }
   return { ok: false, attempts: 4 };
 }
