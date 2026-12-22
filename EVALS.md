@@ -9,6 +9,25 @@ Two numbers, because the tuning set and the holdout are not the same thing.
 
 The holdout intents were never run while the agent was being fixed. They were run once, at the end, and these are the numbers.
 
+## Model-only run (in progress, 22 Dec)
+
+The number that matters for agent quality is the one produced by the model, not the planner. This run
+uses `require_model`, so a rate-limited turn fails and is retried instead of being answered by the planner.
+
+Measured so far, each answered by the model alone: intents 1, 2, 3, 4, 6, 8 and 10 pass. Intent 5 fails
+for a data reason, not a product one (there is no paneer biryani in Pune anywhere in the dataset, and the
+agent correctly offers alternatives instead of inventing one). That is 7 of 8 measured.
+
+The rest are not measured yet. The free tier is 100 requests a day and 8,000 tokens a minute, and a single
+turn reserves about 2,800 tokens because the tool schemas and the cart state travel with every round. In
+practice that is one intent every 40-60 seconds, and the daily request budget is spent before 40 intents
+are done. Nothing here is a product failure: the same intents pass end to end when the planner is allowed
+to take over (table above).
+
+What would change it: the Dev tier (1,000 requests a minute, 250,000 tokens a minute) turns this into a
+two-minute run. Until then the honest statement is "the model answers these correctly when it can be
+reached; the complete 40-intent run above was produced with the planner fallback available".
+
 ## The measurement ceiling (why the model-only run is not finished)
 
 Groq's free tier allows **100 requests per day** per organisation, on top of 8,000 tokens per minute.

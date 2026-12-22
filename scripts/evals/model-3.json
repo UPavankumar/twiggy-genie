@@ -1,0 +1,77 @@
+{
+  "partial": true,
+  "results": [
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "ok": false,
+      "checks": [
+        false
+      ],
+      "violations": [],
+      "toolCalls": 5,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latencyMs": 18750,
+      "tokens": 13068,
+      "costUsd": 0.0026483999999999995,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "I couldn’t find a paneer biryani in Pune. Would you like to choose a different dish or try a different restaurant?",
+      "source": "llm",
+      "attempts": 1
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 1,
+      "tools": [
+        "search_restaurants"
+      ],
+      "latencyMs": 1541,
+      "tokens": 3267,
+      "costUsd": 0.0008464499999999999,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "I couldn’t find a restaurant named “Spice House 7” in Bengaluru. Did you mean Spice Kitchen 79?",
+      "source": "llm",
+      "attempts": 1
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "ok": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 3,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "preview_order"
+      ],
+      "latencyMs": 58956,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "",
+      "source": "unknown",
+      "attempts": 4
+    }
+  ]
+}

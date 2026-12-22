@@ -1,0 +1,51 @@
+{
+  "partial": true,
+  "results": [
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "ok": true,
+      "checks": [
+        true
+      ],
+      "violations": [],
+      "toolCalls": 2,
+      "tools": [
+        "preview_order",
+        "place_order"
+      ],
+      "latencyMs": 34106,
+      "tokens": 5792,
+      "costUsd": 0.0011976,
+      "placed": true,
+      "orderTotal": 368,
+      "reply": "2 × Hyderabadi Chicken Biryani (Special) – ₹368  \nTotal ₹368 • ETA ≈ 38 min to Linking Road, Bandra West, Mumbai.  \nAll items fit your non‑veg diet.  \n\nShall I ",
+      "source": "llm",
+      "attempts": 3
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 3,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "latencyMs": 38825,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "",
+      "source": "unknown",
+      "attempts": 4
+    }
+  ]
+}

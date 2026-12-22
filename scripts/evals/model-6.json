@@ -1,0 +1,25 @@
+{
+  "partial": true,
+  "results": [
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "ok": false,
+      "checks": [
+        true,
+        false
+      ],
+      "violations": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 61549,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "",
+      "source": "unknown",
+      "attempts": 4
+    }
+  ]
+}

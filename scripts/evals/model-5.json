@@ -1,0 +1,47 @@
+{
+  "partial": true,
+  "results": [
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "ok": true,
+      "checks": [
+        true,
+        true
+      ],
+      "violations": [],
+      "toolCalls": 2,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latencyMs": 1996,
+      "tokens": 4315,
+      "costUsd": 0.00108105,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "I couldn’t find any vegetarian Chinese restaurants in Hyderabad that avoid soy. Would you like to consider a different cuisine?",
+      "source": "llm",
+      "attempts": 1
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "ok": false,
+      "checks": [
+        false
+      ],
+      "violations": [],
+      "toolCalls": 0,
+      "tools": [],
+      "latencyMs": 61578,
+      "tokens": 0,
+      "costUsd": 0,
+      "placed": false,
+      "orderTotal": 0,
+      "reply": "",
+      "source": "unknown",
+      "attempts": 4
+    }
+  ]
+}
