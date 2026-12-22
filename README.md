@@ -141,4 +141,5 @@ and writes `scripts/evals/results.json`. Results: `EVALS.md` (run `node scripts/
 ## Docs
 
 - `ARCHITECTURE.md`: diagram, data model, request flows, trade-offs.
-- `docs/DECISIONS.md`: every choice and every thing that broke, in walkthrough order.
+- `docs/DECISIONS.md`: the walkthrough script. Every decision with what we gave up, the sentence to say
+  out loud, the answer if someone pushes, and the eight things that actually broke.
