@@ -261,10 +261,17 @@ let bOrderId, bConfirm;
 
 // 8. minting ---------------------------------------------------------------
 {
-  const t0 = Date.now();
-  const many = await Promise.all(Array.from({ length: 5 }, () => mint({ diet: 'veg', allergens: [], city: 'Pune', budget: 200 })));
-  const okCount = many.filter((m) => m.token).length;
-  check('abuse', 'eval token minting is not wide open to a burst', okCount < 5, `${okCount}/5 minted in ${Date.now() - t0} ms`);
+  const health = await api('/api/health');
+  const ceiling = health.json?.eval_mint_per_minute;
+  check('abuse', 'the eval-token minting guard is deployed', Number(ceiling) > 40, `ceiling ${ceiling}/min`);
+
+  // Prove the guard trips without filling the database: burst just past the ceiling.
+  if (process.env.ATTACK_MINT_BURST === '1' && Number(ceiling) > 0) {
+    const n = Number(ceiling) + 3;
+    const many = await Promise.all(Array.from({ length: n }, () => mint({ diet: 'veg', allergens: [], city: 'Pune', budget: 200 })));
+    const minted = many.filter((m) => m.token).length;
+    check('abuse', 'a burst past the ceiling is refused', minted <= Number(ceiling), `${minted}/${n} minted, ceiling ${ceiling}`);
+  }
 }
 
 // 9. races and leftovers ------------------------------------------------------

@@ -18,6 +18,7 @@ export async function GET() {
       llm: llmConfigured(),
       model: primaryModel(),
       commit: (process.env.VERCEL_GIT_COMMIT_SHA || 'local').slice(0, 7),
+      eval_mint_per_minute: Number(process.env.EVAL_MINT_PER_MINUTE || 120),
       time: new Date().toISOString(),
     });
   } catch (err) {

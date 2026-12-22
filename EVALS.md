@@ -15,6 +15,12 @@ The number that matters for agent quality is the one the model produces, not the
 `require_model`, so a rate-limited turn fails and is retried instead of being answered by the planner, and
 an intent only counts if the turn actually produced an answer.
 
+Measurement mode pins the **first** provider only, Groq `openai/gpt-oss-120b`, so the number below is that
+model alone and nothing else inflates it. A live turn is different: it chains the free buckets,
+`gpt-oss-120b` then `gpt-oss-20b` then `qwen/qwen3.8-27b`, then optional OpenRouter `:free` models, then the
+deterministic planner. So a real user sees the planner far less often than this measurement suggests; the
+measurement is the pessimistic, single-model floor.
+
 **Measured on the model so far: 9 of 40.** 8 pass: 1, 2, 3, 4, 6, 8, 10, 11.
 Failures: 5.
 Intent 5 is the Pune data gap: there is no paneer biryani anywhere in Pune in the dataset (68 exist, none
@@ -25,10 +31,11 @@ cannot be reached. That is the dataset, not the agent.
 hit Groq's free-tier limit. They are not failures; they have no result yet. The complete 40-intent table
 above was produced with the planner fallback available, and it is labelled that way.
 
-Why this is slow: the free tier allows 8,000 tokens a minute and 100 requests a day, and a turn reserves
-about 2,800 tokens because the tool schemas and the cart state travel with every round. That is one request
-every twenty seconds at a steady pace, so the remaining intents take a few short sessions rather than one
-run. The Dev tier would make it a two-minute run.
+Why this is slow: the free tier allows 8,000 tokens a minute and 100 requests a day, and a turn spends
+about 12,000 tokens across its tool rounds because the tool schemas and the cart state travel with every
+round. That is roughly one intent every ninety seconds at a steady pace, and the daily request cap is
+rolling, so capacity returns as yesterday's requests age out rather than at a fixed hour. The remaining
+intents therefore land in spaced chunks. The Dev tier would make it a two-minute run.
 
 ## The measurement ceiling (why the model-only run is not finished)
 

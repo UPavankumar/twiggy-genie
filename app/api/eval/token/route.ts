@@ -34,6 +34,16 @@ export async function POST(req: Request) {
   const center = CITY_CENTERS[city];
   const budget = profile.budget == null ? null : Number(profile.budget);
   const address = String(profile.address ?? profile.address_line ?? center.label);
+  // A hose guard, not a lock. The hidden tests have to mint their own profiles, so this
+  // endpoint cannot require auth; what it can do is stop a script filling the database.
+  // The ceiling is far above any real eval run: forty intents mint forty tokens.
+  const ceiling = Number(process.env.EVAL_MINT_PER_MINUTE || 120);
+  const recent = await one<{ n: number }>(
+    `select count(*)::int as n from users where is_eval and created_at > now() - interval '1 minute'`,
+  );
+  if ((recent?.n ?? 0) >= ceiling) {
+    return fail('mint_rate_limited', `More than ${ceiling} eval users were minted in the last minute. Try again in a minute.`, 429);
+  }
   const tag = Math.random().toString(36).slice(2, 8);
 
   const user = await one<{ id: string }>(

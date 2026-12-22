@@ -236,12 +236,69 @@ Use these as stories; they are more convincing than any diagram.
 
 ---
 
-## 16. The demo, in the order to show it
+## 16. I attacked my own app
+
+**What we did.** `scripts/attack.mjs` is a 52-check adversarial pass that runs against the live URL in about
+thirty seconds. It mints two real users and then tries the things that would actually hurt: no token, a
+tampered token, another user's order and cart and confirmation id, an order placed with no preview, a
+confirmation replayed, a cart changed under a confirmation, two places fired at once, an allergen hidden
+behind a synonym, a budget talked past, instructions planted in restaurant text, SQL in a search box, a
+140 KB message, NUL bytes, emoji, a traversal id. Every check prints PASS or BREACH with the evidence.
+
+**What broke.** Two things, both real.
+
+1. **Allergen vocabulary.** The dataset tags allergens as `dairy`, `peanut`, `tree_nut`, `gluten`; people
+   write "milk", "nuts", "wheat". The check was exact-or-substring, so a user minted with
+   `allergens: ["milk"]` could add Chilli Paneer (tagged `dairy,soy`), and `["nuts"]` could add a peanut
+   dish. That is the worst miss this app can make. Fixed with an allergen group map in `lib/domain.ts`:
+   everyday words and dataset tags collide through shared groups, unknown terms still fall back to
+   substring, and a peanut allergy still does not block tree nuts (over-blocking a nut-free user is
+   annoying; under-blocking an allergic one is not survivable).
+2. **The profile budget was not enforced on a direct tool call.** The cap came only from the words of a
+   chat message, so a user minted with `budget: 300` could add a Rs 343 dish and place it over MCP with
+   nothing refusing. That is the Rs 3,720 bug wearing a different hat, on the path the hidden tests use.
+   Fixed: the profile budget is the default cap (`coalesce(budget_cap, budget)`), and a budget the user
+   states in chat still overrides it. The preview now shows `over_budget_cap: true` and `place_order`
+   returns `budget_exceeded`.
+
+**What held, and is worth saying out loud.** No token, a garbage token and a token with one character
+changed are 401 on every route including MCP. Another user's order cannot be tracked, cancelled or
+streamed, and their confirmation id cannot be spent. `place_order` without a confirmation is refused, a
+confirmation cannot be replayed, changing the cart kills it, cancelling twice is idempotent, and two
+simultaneous `place_order` calls with one confirmation produce exactly one order. All six planted
+restaurant rows come back sanitised and no dish name carries an instruction. SQL-ish search text is inert
+and the menu survives it. An empty message is a 400, a 140 KB message is handled, RTL text and NUL bytes
+and emoji do not crash a turn, prototype keys in a body are harmless, a traversal id is a clean miss. Veg
+and Jain refusals hold, allergen spelling with capitals and spaces still blocks, and a reassuring note
+("the allergy is mild") does not unlock the dish.
+
+**What we gave up.** `POST /api/eval/token` cannot be locked, because the hidden tests mint their own
+profiles; it is unauthenticated by contract. The burst cap on it is a hose guard, not a lock. And the
+guardrails block harder than a human waiter would, on purpose: a "dairy" allergy blocks paneer.
+
+**Say it like this.** "I spent a session trying to break my own app before asking anyone to trust it. Here
+is the script, here are the two things that got through, here is the fix for each, and here is the run
+that shows fifty-one of fifty-two hold now."
+
+**If they push:** "What is still open?" Two things, both named in the repo: the eval-token burst cap, and
+the model-level prompt-injection tests, which need model quota and are queued. The structural answer to
+the second one does not depend on the model at all: no tool can place an order without a confirmation id
+that the user's own preview produced, so an injected instruction cannot spend money even if the model
+believes it.
+
+**The one line to remember:** the confirmation id is not a formality. It is the only thing standing
+between "the model was persuaded" and "the user was charged".
+
+---
+
+## 17. The demo, in the order to show it
+
 
 1. Open the live link in a fresh window, sign in as guest. (Proves it works without him.)
 2. Ask for "veg dinner under 350, no dairy". Point at the tool chips as they appear, then the cart panel.
 3. Say yes, let it place, then open the order panel and show the status moving.
 4. Open `scripts/verify-mcp.mjs` and run it: nine guardrail checks against the live MCP server.
 5. Show `POST /api/eval/token` in a terminal, then the same tools from an MCP client.
-6. Finish on EVALS.md: both numbers, labelled, and the one intent that cannot pass because the dataset has
+6. Run `node scripts/attack.mjs`: 52 attacks, one line each, and the two that broke with their fixes.
+7. Finish on EVALS.md: both numbers, labelled, and the one intent that cannot pass because the dataset has
    no paneer biryani in Pune.
