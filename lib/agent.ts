@@ -13,7 +13,7 @@ function providers(): Provider[] {
   // NVIDIA's NIM endpoint has no daily request cap on the free developer tier, so it
   // goes first and the Groq buckets stay behind it as the fallback.
   if (process.env.NVIDIA_API_KEY) {
-    const models = (process.env.NVIDIA_MODELS || 'qwen/qwen4-35b-a3b,nvidia/nemotron-3.5-lightning-30b-a3b')
+    const models = (process.env.NVIDIA_MODELS || 'nvidia/nemotron-3.5-lightning-30b-a3b,qwen/qwen4-35b-a3b')
       .split(',').map((m) => m.trim()).filter(Boolean);
     for (const model of models)
       list.push({ name: 'NVIDIA', url: 'https://integrate.api.nvidia.com/v1/chat/completions', apiKey: process.env.NVIDIA_API_KEY, model });
@@ -139,7 +139,7 @@ async function callModel(messages: Msg[], tools: unknown, onToken?: (t: string) 
 async function callProviderOnce(messages: Msg[], tools: unknown, onToken: ((t: string) => void) | undefined, provider: Provider) {
   // A provider that stops answering must not eat the whole request. The platform kills the
   // function at 60 seconds, so each model gets a slice of that and the next provider takes over.
-  const timeoutMs = Number(process.env.MODEL_TIMEOUT_MS || 18000);
+  const timeoutMs = Number(process.env.MODEL_TIMEOUT_MS || 12000);
   const res = await fetch(provider.url, {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: `Bearer ${provider.apiKey}` },
