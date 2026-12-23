@@ -118,11 +118,13 @@ async function callModel(messages: Msg[], tools: unknown, onToken?: (t: string) 
       lastError = err;
       const message = err instanceof Error ? err.message : String(err);
       const rateLimited = /(NVIDIA|Groq|OpenRouter) (429|5\d\d|503)/.test(message);
+      // A timeout or an aborted stream is this provider's problem, not the user's turn's.
+      const timedOut = /abort|timeout|timed out|UND_ERR/i.test(message) || (err instanceof Error && err.name === 'AbortError');
       // A model that was retired or renamed must not kill the whole turn: skip to the
       // next provider instead, the same way a rate limit does. Anything else (a bad key,
       // a malformed request) is a real error and goes back to the caller.
       const modelProblem = /(NVIDIA|Groq|OpenRouter) (400|404|422)/.test(message) && /model|decommission|not found|unsupported|does not exist/i.test(message);
-      if (!rateLimited && !modelProblem) throw err;
+      if (!rateLimited && !modelProblem && !timedOut) throw err;
       const hint = /try again in ([\d.]+)\s*s/i.exec(message);
       const wait = rateLimited ? Math.min(20000, hint ? Math.ceil(Number(hint[1]) * 1000) + 800 : 3000) : 0;
       // Wait out the limit rather than losing the turn. Groq's free tier caps tokens per
@@ -135,10 +137,14 @@ async function callModel(messages: Msg[], tools: unknown, onToken?: (t: string) 
 }
 
 async function callProviderOnce(messages: Msg[], tools: unknown, onToken: ((t: string) => void) | undefined, provider: Provider) {
+  // A provider that stops answering must not eat the whole request. The platform kills the
+  // function at 60 seconds, so each model gets a slice of that and the next provider takes over.
+  const timeoutMs = Number(process.env.MODEL_TIMEOUT_MS || 18000);
   const res = await fetch(provider.url, {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: `Bearer ${provider.apiKey}` },
     body: JSON.stringify({ model: provider.model, messages, tools, tool_choice: 'auto', temperature: 0.2, max_tokens: 600, stream: true }),
+    signal: AbortSignal.timeout(timeoutMs),
   });
   if (!res.ok || !res.body) {
     const text = await res.text().catch(() => '');
