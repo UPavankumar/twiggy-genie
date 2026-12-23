@@ -10,19 +10,20 @@ type Provider = { name: string; url: string; apiKey?: string; model: string };
 // Optional OpenRouter :free models add another free bucket if a key is set.
 function providers(): Provider[] {
   const list: Provider[] = [];
-  // NVIDIA's NIM endpoint has no daily request cap on the free developer tier, so it
-  // goes first and the Groq buckets stay behind it as the fallback.
-  if (process.env.NVIDIA_API_KEY) {
-    const models = (process.env.NVIDIA_MODELS || 'nvidia/nemotron-3.5-lightning-30b-a3b,qwen/qwen4-35b-a3b')
-      .split(',').map((m) => m.trim()).filter(Boolean);
-    for (const model of models)
-      list.push({ name: 'NVIDIA', url: 'https://integrate.api.nvidia.com/v1/chat/completions', apiKey: process.env.NVIDIA_API_KEY, model });
-  }
   if (process.env.GROQ_API_KEY) {
     const models = (process.env.GROQ_MODELS || 'openai/gpt-oss-120b,openai/gpt-oss-20b,qwen/qwen3.8-27b')
       .split(',').map((m) => m.trim()).filter(Boolean);
     for (const model of models)
       list.push({ name: 'Groq', url: 'https://api.groq.com/openai/v1/chat/completions', apiKey: process.env.GROQ_API_KEY, model });
+  }
+  // NVIDIA's NIM endpoint has no daily request cap, so it sits behind the Groq models as
+  // the deeper fallback: on 23 Dec its models were slower and sometimes answered tool
+  // calls with no text, and a fast reliable answer matters more than an uncapped one.
+  if (process.env.NVIDIA_API_KEY) {
+    const models = (process.env.NVIDIA_MODELS || 'nvidia/nemotron-3.5-lightning-30b-a3b,qwen/qwen4-35b-a3b')
+      .split(',').map((m) => m.trim()).filter(Boolean);
+    for (const model of models)
+      list.push({ name: 'NVIDIA', url: 'https://integrate.api.nvidia.com/v1/chat/completions', apiKey: process.env.NVIDIA_API_KEY, model });
   }
   if (process.env.OPENROUTER_API_KEY)
     list.push({ name: 'OpenRouter', url: 'https://openrouter.ai/api/v1/chat/completions', apiKey: process.env.OPENROUTER_API_KEY, model: process.env.OPENROUTER_MODEL || 'openai/gpt-oss-120b:free' });
