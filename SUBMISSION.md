@@ -4,11 +4,14 @@
 - Live: https://twiggy-genie-zeta.vercel.app
 - MCP: https://twiggy-genie-zeta.vercel.app/mcp (bearer token from `POST /api/eval/token`)
 
-## Checked on the live link (21 Dec, before submission)
+## Checked on the live link (26 Dec, before submission)
 
-- Loaded in a fresh browser with no cookies, signed in as a guest, sent a message: tool trace rendered,
-  cart filled, totals and ETA correct. (Screenshot in the agent's report.)
+- Loaded in a browser with no saved session and cleared storage: it opened on the sign-in page, not a
+  signed-in view. Continued as guest, asked "a dessert under 150", and the tool trace, cart, total and ETA
+  all came back correctly (Fruit Custard, Rs 100, Desi Cafe 55, 41 min).
 - `scripts/verify-mcp.mjs`: 9 of 9 guardrail checks pass through the eight MCP tools.
+- `scripts/attack.mjs`: 55 of 55 adversarial checks hold, including three that drive the model through the
+  chat with injection attempts.
 - `POST /api/eval/token` issues a working bearer token; a request without one gets 401.
 - `/api/health` reports 120 restaurants, 3,000 dishes, the model and the deployed commit.
 
